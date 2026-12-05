@@ -1,0 +1,3408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS2: M3Z1K EDITION — Типичный ММ</title>
+    <script>
+        // Безопасная загрузка Tailwind CDN только при наличии сети, чтобы локальный файл без интернета не зависал
+        (function () {
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+            var s = document.createElement('script');
+            s.src = 'https://cdn.tailwindcss.com';
+            s.async = true;
+            s.onerror = function () {};
+            document.head.appendChild(s);
+        })();
+    </script>
+    <style>
+        * {
+            user-select: none;
+            -webkit-user-select: none;
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0b0e14;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Inter, sans-serif;
+            color: #f8fafc;
+        }
+        .mono-font {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'JetBrains Mono', monospace;
+        }
+        /* Автономные базовые утилиты на случай открытия скачанного файла без интернета */
+        .hidden { display: none !important; }
+        .fixed { position: fixed; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .z-10 { z-index: 10; }
+        .z-20 { z-index: 20; }
+        .z-30 { z-index: 30; }
+        .pointer-events-none { pointer-events: none; }
+        .pointer-events-auto { pointer-events: auto; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .items-end { align-items: flex-end; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-1 { gap: 0.25rem; }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .w-full { width: 100%; }
+        .max-w-lg { max-width: 32rem; }
+        .max-w-xl { max-width: 36rem; }
+        .max-w-2xl { max-width: 42rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-5 { margin-bottom: 1.25rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-black { font-weight: 900; }
+        .uppercase { text-transform: uppercase; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-full { border-radius: 9999px; }
+        .border { border-width: 1px; border-style: solid; border-color: rgba(255,255,255,0.15); }
+        .border-2 { border-width: 2px; border-style: solid; }
+        .bg-slate-900\/90, .bg-slate-900\/95 { background-color: rgba(15, 23, 42, 0.94); }
+        .bg-slate-950\/65, .bg-slate-950\/75, .bg-slate-950\/80, .bg-slate-950\/90 { background-color: rgba(2, 6, 23, 0.86); }
+        .bg-black\/50, .bg-black\/55, .bg-black\/60, .bg-black\/65, .bg-black\/70, .bg-black\/75, .bg-black\/80, .bg-black\/85 { background-color: rgba(0, 0, 0, 0.72); }
+        .bg-white\/5 { background-color: rgba(255, 255, 255, 0.06); }
+        .bg-white\/10 { background-color: rgba(255, 255, 255, 0.12); }
+        .bg-emerald-500 { background-color: #10b981; color: #020617; }
+        .bg-amber-500 { background-color: #f59e0b; color: #020617; }
+        .text-white { color: #ffffff; }
+        .text-amber-300, .text-amber-400 { color: #fbbf24; }
+        .text-emerald-300, .text-emerald-400 { color: #34d399; }
+        .text-sky-200, .text-sky-300, .text-sky-400 { color: #38bdf8; }
+        .text-rose-200, .text-rose-300, .text-rose-400 { color: #fb7185; }
+        .text-slate-300, .text-slate-400 { color: #cbd5e1; }
+        .cursor-pointer { cursor: pointer; }
+        #acceptMatchBtn {
+            background: linear-gradient(90deg, #fbbf24, #f97316, #f43f5e);
+            color: #020617;
+            border: none;
+        }
+        #playAgainBtn {
+            background: linear-gradient(90deg, #fbbf24, #f97316);
+            color: #020617;
+            border: none;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+        }
+        body.menu-active canvas {
+            cursor: default;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.45), 0 0 40px rgba(245, 158, 11, 0.15); }
+            50% { box-shadow: 0 0 32px rgba(245, 158, 11, 0.8), 0 0 60px rgba(239, 68, 68, 0.3); }
+        }
+        .accept-btn-glow {
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+        @keyframes pingGlitch {
+            0% { transform: translate(0, 0) skewX(0deg); }
+            20% { transform: translate(-4px, 2px) skewX(-3deg); }
+            40% { transform: translate(4px, -2px) skewX(3deg); }
+            60% { transform: translate(-3px, -1px) skewX(-2deg); }
+            80% { transform: translate(3px, 1px) skewX(2deg); }
+            100% { transform: translate(0, 0) skewX(0deg); }
+        }
+        .ping-glitch {
+            animation: pingGlitch 0.18s infinite;
+        }
+        @keyframes inspectFloat {
+            0% { transform: translateY(18px) rotate(-4deg) scale(0.95); }
+            50% { transform: translateY(-6px) rotate(3deg) scale(1.03); }
+            100% { transform: translateY(18px) rotate(-4deg) scale(0.95); }
+        }
+        .inspect-anim {
+            animation: inspectFloat 2.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="menu-active">
+    <!-- Игровой холст -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Вспышка флешки -->
+    <div id="flashOverlay" class="pointer-events-none fixed inset-0 bg-white opacity-0 z-30 transition-opacity duration-75"></div>
+
+    <!-- Оверлей потери соединения (Пинг 999) -->
+    <div id="pingWarningOverlay" class="pointer-events-none hidden fixed inset-0 z-20 flex flex-col items-center justify-center bg-red-950/20">
+        <div class="ping-glitch bg-black/80 border-2 border-red-500 px-6 py-4 rounded-2xl text-center shadow-2xl max-w-[90vw]">
+            <div class="text-red-500 font-black tracking-widest text-lg sm:text-2xl mono-font">WARNING: Connection Problem</div>
+            <div class="text-amber-300 font-bold text-xs sm:text-sm mt-1">Auto-disconnect in 999.9s • «ПАЦАНЫ У МЕНЯ ИНЕТ УПАЛ»</div>
+        </div>
+    </div>
+
+    <!-- Интерфейс матча (HUD) -->
+    <div id="hud" class="pointer-events-none hidden fixed inset-0 z-10 flex flex-col justify-between p-3 sm:p-5">
+        <!-- Верхняя строка: Раунды, Счёт, Команда, Киллфид и Пинг -->
+        <div class="flex items-start justify-between gap-2 sm:gap-4">
+            <!-- Левый блок: Сторона, Раунд, Счёт и Пинг -->
+            <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-2 sm:gap-3 bg-black/65 backdrop-blur-md border border-white/15 px-3 sm:px-4 py-2 rounded-2xl shadow-lg flex-wrap">
+                    <span id="sideBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-black uppercase bg-amber-500/20 text-amber-300 border border-amber-400/40">T • ТЕРРОРИСТЫ</span>
+                    <div class="text-xs sm:text-sm font-black text-amber-300 mono-font">
+                        РАУНД <span id="roundValue">1</span>/5
+                    </div>
+                    <button id="exitToMenuBtn" type="button" class="pointer-events-auto bg-white/10 hover:bg-rose-500/30 border border-white/15 hover:border-rose-400/50 text-white/80 hover:text-rose-200 px-2.5 py-1 rounded-xl text-[11px] font-extrabold transition cursor-pointer">
+                        В меню
+                    </button>
+                    <div class="h-4 w-px bg-white/20"></div>
+                    <div class="text-xs sm:text-sm font-black mono-font flex items-center gap-1.5">
+                        <span class="text-sky-400">CT <span id="scoreCT">0</span></span>
+                        <span class="text-white/40">:</span>
+                        <span class="text-amber-400"><span id="scoreT">0</span> T</span>
+                    </div>
+                    <div class="h-4 w-px bg-white/20"></div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] uppercase tracking-wider text-white/60 font-bold">PING</span>
+                        <span id="pingValue" class="mono-font text-xs sm:text-sm font-extrabold text-emerald-400">24 ms</span>
+                    </div>
+                    <div class="h-4 w-px bg-white/20"></div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] uppercase tracking-wider text-white/60 font-bold">ФРАГИ</span>
+                        <span id="killsValue" class="mono-font text-xs sm:text-sm font-extrabold text-amber-400">0</span>
+                    </div>
+                    <div class="hidden md:flex items-center gap-1.5">
+                        <span class="h-4 w-px bg-white/20 mr-1"></span>
+                        <span class="text-[11px] uppercase tracking-wider text-white/60 font-bold">3v3 ВРАГИ</span>
+                        <span id="enemiesLeftValue" class="mono-font text-xs sm:text-sm font-extrabold text-rose-400">3</span>
+                    </div>
+                    <div class="h-4 w-px bg-white/20"></div>
+                    <!-- Круглый бейдж ранга в стиле FACEIT (цифра внутри + дуга по краю) -->
+                    <div id="faceitHudBadge" class="flex items-center gap-2 bg-slate-900/90 border border-white/15 px-2.5 py-1 rounded-xl">
+                        <div class="relative w-9 h-9 flex items-center justify-center shrink-0">
+                            <svg viewBox="0 0 44 44" class="w-9 h-9 -rotate-90">
+                                <!-- Тёмное кольцо-основа -->
+                                <circle cx="22" cy="22" r="18" fill="#12151c" stroke="#262b36" stroke-width="4.5" />
+                                <!-- Активная дуга уровня по краю -->
+                                <circle id="faceitLevelArc" cx="22" cy="22" r="18" fill="none" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="92.7" />
+                            </svg>
+                            <span id="faceitLvlCircleNum" class="mono-font absolute inset-0 flex items-center justify-center text-xs font-black text-emerald-400">1</span>
+                        </div>
+                        <div class="leading-none">
+                            <div id="faceitLvlText" class="mono-font text-[10px] font-black uppercase text-emerald-400">LEVEL 1</div>
+                            <div id="faceitEloText" class="mono-font text-xs font-extrabold text-white mt-0.5">300 ELO</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Статус бомбы C4 / Тиммейты -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <div id="bombHudBadge" class="hidden bg-red-950/85 border border-red-500/70 text-red-200 px-3 py-1 rounded-xl text-xs font-black mono-font shadow-lg">
+                        💣 C4 УСТАНОВЛЕНА: <span id="bombTimerText">8.0s</span>
+                    </div>
+                    <div id="friendsHudBadge" class="bg-black/55 border border-white/10 text-emerald-300 px-3 py-1 rounded-xl text-[11px] font-bold">
+                        👥 Команда 3v3: <span id="friendsAliveCount">3</span>/3 живы
+                    </div>
+                </div>
+
+                <!-- Чат ММ в стиле m3z1k -->
+                <div id="chatBox" class="w-64 sm:w-80 bg-black/55 backdrop-blur-sm border border-white/10 rounded-2xl p-2.5 flex flex-col gap-1 text-xs shadow-lg">
+                    <div class="text-[10px] uppercase tracking-wider text-white/40 font-bold mb-0.5">[ALL] / [TEAM] Чат ММ</div>
+                    <div id="chatMessages" class="flex flex-col gap-1 max-h-28 overflow-hidden"></div>
+                </div>
+            </div>
+
+            <!-- Правый блок: Киллфид -->
+            <div id="killfeed" class="flex flex-col items-end gap-1.5 max-w-[62vw] sm:max-w-xs"></div>
+        </div>
+
+        <!-- Баннер осмотра скина -->
+        <div id="inspectBanner" class="hidden self-center bg-black/75 backdrop-blur-md border border-amber-400/40 px-4 py-2 rounded-2xl text-center shadow-xl">
+            <div id="inspectSkinTitle" class="text-xs sm:text-sm font-black text-amber-300 tracking-wide">AK-47 | Азимов</div>
+            <div id="inspectSkinWear" class="text-[11px] text-white/70 mono-font">Закалённый в боях • StatTrak™ 000228</div>
+        </div>
+
+        <!-- Баннер смены раунда -->
+        <div id="roundBanner" class="hidden self-center bg-black/85 backdrop-blur-md border-2 border-amber-400/70 px-6 py-4 rounded-2xl text-center shadow-2xl max-w-[92vw]">
+            <div id="roundBannerTitle" class="text-lg sm:text-2xl font-black text-amber-300">РАУНД 1 ЗАВЕРШЁН</div>
+            <div id="roundBannerSub" class="text-xs sm:text-sm text-emerald-300 font-bold mt-1">Награда за раунд: +$3250</div>
+        </div>
+
+        <!-- Подсказка управления -->
+        <div class="self-center bg-black/55 backdrop-blur-sm border border-white/10 px-3 py-1.5 rounded-full text-[11px] text-white/75 hidden sm:flex items-center gap-2 flex-wrap justify-center">
+            <span class="bg-emerald-400/30 text-emerald-300 px-1.5 py-0.5 rounded font-bold">B</span>Магазин
+            <span class="bg-white/20 px-1.5 py-0.5 rounded text-white font-bold ml-1">1</span><span id="hintSlot1Label">AK-47</span>
+            <span class="bg-white/20 px-1.5 py-0.5 rounded text-white font-bold ml-1">2</span>AWP
+            <span class="bg-white/20 px-1.5 py-0.5 rounded text-white font-bold ml-1">3</span>Нож
+            <span class="bg-white/20 px-1.5 py-0.5 rounded text-white font-bold ml-1">4</span>Пистолет
+            <span class="bg-white/20 px-1.5 py-0.5 rounded text-white font-bold ml-1">5</span>Бомба C4
+            <span class="bg-white/20 px-1.5 py-0.5 rounded text-white font-bold ml-1">R</span>Перезарядка
+            <span class="bg-white/20 px-1.5 py-0.5 rounded text-white font-bold ml-1">F</span>Осмотр скина
+            <span class="bg-white/20 px-1.5 py-0.5 rounded text-white font-bold ml-1">ПКМ / Shift</span>Прицел AWP
+        </div>
+
+            <!-- Слоты оружия и патроны в стиле CS -->
+            <div class="flex flex-col items-end gap-1.5">
+                <div class="grid grid-cols-5 gap-1.5 w-full max-w-[390px] sm:max-w-[440px]">
+                    <div id="slot1" class="px-2 py-1.5 rounded-xl border border-white/10 bg-black/55 text-white/35 flex flex-col justify-between transition">
+                        <div class="flex items-center justify-between text-[10px] font-black mono-font">
+                            <span>[1]</span>
+                            <span>🔫</span>
+                        </div>
+                        <div id="slot1Title" class="text-[11px] font-extrabold truncate mt-0.5">AK-47</div>
+                    </div>
+                    <div id="slot2" class="px-2 py-1.5 rounded-xl border border-white/10 bg-black/55 text-white/35 flex flex-col justify-between transition">
+                        <div class="flex items-center justify-between text-[10px] font-black mono-font">
+                            <span>[2]</span>
+                            <span>🎯</span>
+                        </div>
+                        <div class="text-[11px] font-extrabold truncate mt-0.5">AWP</div>
+                    </div>
+                    <div id="slot3" class="px-2 py-1.5 rounded-xl border border-amber-400 bg-amber-400/20 text-amber-200 flex flex-col justify-between transition">
+                        <div class="flex items-center justify-between text-[10px] font-black mono-font">
+                            <span>[3]</span>
+                            <span>🔪</span>
+                        </div>
+                        <div class="text-[11px] font-extrabold truncate mt-0.5">Керамбит</div>
+                    </div>
+                    <div id="slot4" class="px-2 py-1.5 rounded-xl border border-white/15 bg-black/65 text-white/85 flex flex-col justify-between transition">
+                        <div class="flex items-center justify-between text-[10px] font-black mono-font">
+                            <span>[4]</span>
+                            <span>💠</span>
+                        </div>
+                        <div class="text-[11px] font-extrabold truncate mt-0.5">Пистолет</div>
+                    </div>
+                    <div id="slot5" class="px-2 py-1.5 rounded-xl border border-rose-400/40 bg-rose-950/50 text-rose-200 flex flex-col justify-between transition">
+                        <div class="flex items-center justify-between text-[10px] font-black mono-font">
+                            <span>[5]</span>
+                            <span>💣</span>
+                        </div>
+                        <div class="text-[11px] font-extrabold truncate mt-0.5">C4</div>
+                    </div>
+                </div>
+                <div class="bg-black/70 backdrop-blur-md border border-white/15 px-3 sm:px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-3">
+                    <div class="text-right">
+                        <div id="weaponName" class="text-xs sm:text-sm font-black text-amber-300">Керамбит | Градиент</div>
+                        <div id="reloadStatus" class="text-[11px] font-bold text-sky-300 hidden">ПЕРЕЗАРЯДКА...</div>
+                    </div>
+                    <div class="h-7 w-px bg-white/15"></div>
+                    <div class="mono-font text-right">
+                        <span id="ammoClip" class="text-xl sm:text-2xl font-black text-white">∞</span>
+                        <span id="ammoReserve" class="text-xs sm:text-sm text-white/50 font-bold"> / ∞</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Меню закупки [B] -->
+    <div id="buyMenuModal" class="hidden fixed inset-0 z-30 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="w-full max-w-2xl bg-slate-900/95 border border-amber-400/40 rounded-3xl p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-3.5 mb-4">
+                <div>
+                    <div class="text-[11px] uppercase tracking-widest text-amber-400 font-black">МАГАЗИН ЗАКУПКИ • КЛАВИША [B]</div>
+                    <h2 class="text-xl sm:text-2xl font-black text-white">Закуп перед раундом / в катке</h2>
+                </div>
+                <div class="text-right">
+                    <div class="text-[10px] uppercase text-white/50 font-bold">БАЛАНС</div>
+                    <div id="shopMoneyValue" class="mono-font text-xl sm:text-2xl font-black text-emerald-400">$2800</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <!-- Основная винтовка: M4A1-S за CT / AK-47 за T -->
+                <button id="buyAKBtn" type="button" class="bg-black/60 hover:bg-white/10 border border-white/15 rounded-2xl p-3.5 text-left transition flex flex-col justify-between cursor-pointer">
+                    <div class="flex items-center justify-between mb-1">
+                        <span id="shopRifleTitle" class="font-black text-base text-amber-400">1. AK-47 | Азимов</span>
+                        <span class="mono-font font-black text-emerald-400 text-sm">$2700</span>
+                    </div>
+                    <div id="shopRifleDesc" class="text-xs text-white/70 mb-2">Автомат для жёстких зажимов и ваншотов в голову.</div>
+                    <div id="statusAK" class="text-[11px] font-extrabold text-sky-300">Купить за $2700</div>
+                </button>
+
+                <!-- AWP -->
+                <button id="buyAWPBtn" type="button" class="bg-black/60 hover:bg-white/10 border border-white/15 rounded-2xl p-3.5 text-left transition flex flex-col justify-between cursor-pointer">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-black text-base text-rose-400">2. AWP | История о драконе</span>
+                        <span class="mono-font font-black text-emerald-400 text-sm">$4750</span>
+                    </div>
+                    <div class="text-xs text-white/70 mb-2">Снайперская винтовка. Ваншот в тело и голову + прицел на ПКМ.</div>
+                    <div id="statusAWP" class="text-[11px] font-extrabold text-sky-300">Купить за $4750</div>
+                </button>
+
+                <!-- Броня + шлем -->
+                <button id="buyArmorBtn" type="button" class="bg-black/60 hover:bg-white/10 border border-white/15 rounded-2xl p-3.5 text-left transition flex flex-col justify-between cursor-pointer">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-black text-base text-sky-300">Бронежилет + шлем</span>
+                        <span class="mono-font font-black text-emerald-400 text-sm">$1000</span>
+                    </div>
+                    <div class="text-xs text-white/70 mb-2">Восстанавливает броню до 100 и спасает от шальных пуль.</div>
+                    <div id="statusArmor" class="text-[11px] font-extrabold text-sky-300">Купить за $1000</div>
+                </button>
+
+                <!-- Патроны + пельмени HP -->
+                <button id="buySupplyBtn" type="button" class="bg-black/60 hover:bg-white/10 border border-white/15 rounded-2xl p-3.5 text-left transition flex flex-col justify-between cursor-pointer">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-black text-base text-emerald-300">Патроны + пельмени (+40 HP)</span>
+                        <span class="mono-font font-black text-emerald-400 text-sm">$650</span>
+                    </div>
+                    <div class="text-xs text-white/70 mb-2">Полный боекомплект на винтовку, AWP и пистолет + лечение.</div>
+                    <div id="statusSupply" class="text-[11px] font-extrabold text-sky-300">Купить за $650</div>
+                </button>
+            </div>
+
+            <div id="shopFeedback" class="min-h-[20px] text-xs font-bold text-amber-300 mb-3"></div>
+
+            <div class="flex items-center justify-between gap-3">
+                <span class="text-xs text-white/50">Нажми <strong class="text-white">B</strong> или <strong class="text-white">Esc</strong>, чтобы закрыть магазин</span>
+                <button id="closeShopBtn" type="button" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-5 py-2 rounded-xl text-sm cursor-pointer transition">
+                    В БОЙ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран принятия матча в стиле m3z1k -->
+    <div id="startScreen" class="fixed inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm overflow-y-auto">
+        <div class="w-full max-w-xl bg-slate-900/90 border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl text-center my-auto">
+            <div class="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-400/40 text-amber-300 px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wider uppercase mb-3">
+                <span>🎮</span>
+                <span>M3Z1K STYLE • 5 РАУНДОВ • ЭКОНОМИКА</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white mb-2">
+                CS2: <span class="text-amber-400">M3Z1K</span> EDITION
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base mb-5 max-w-md mx-auto">
+                Выбирай сторону, закупайся на <span class="text-emerald-300 font-bold">[B]</span>, ставь бомбу на <span class="text-rose-300 font-bold">[5]</span> и тащи катку вместе с тиммейтами!
+            </p>
+
+            <!-- Выбор стороны: CT или T -->
+            <div class="mb-5 text-left">
+                <div class="text-xs uppercase tracking-wider text-white/60 font-extrabold mb-2 text-center">Аккаунт и сохранение прогресса</div>
+                <div id="accountPanel" class="bg-white/5 border border-white/10 rounded-2xl p-3.5 mb-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/10">
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-white/50 font-bold">Текущий профиль</div>
+                            <div id="currentAccountLabel" class="text-sm font-black text-emerald-300">Гость (без сохранения)</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="savedAccountsSelect" class="bg-slate-950/90 border border-white/15 text-white text-xs font-bold rounded-xl px-2.5 py-1.5 outline-none">
+                                <option value="">Сохранённые аккаунты...</option>
+                            </select>
+                            <button id="loginAccountBtn" type="button" class="bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-200 text-xs font-black px-3 py-1.5 rounded-xl transition cursor-pointer">
+                                Войти
+                            </button>
+                            <button id="logoutAccountBtn" type="button" class="hidden bg-white/10 hover:bg-rose-500/25 border border-white/15 text-white/80 hover:text-rose-200 text-xs font-black px-2.5 py-1.5 rounded-xl transition cursor-pointer">
+                                Выйти
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input id="accountNicknameInput" type="text" maxlength="16" placeholder="Никнейм аккаунта..." class="bg-slate-950/80 border border-white/15 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-white placeholder:text-white/35 outline-none" />
+                        <input id="accountPinInput" type="password" maxlength="12" placeholder="Пароль / код..." class="bg-slate-950/80 border border-white/15 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-white placeholder:text-white/35 outline-none" />
+                        <button id="createAccountBtn" type="button" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-xl px-3 py-2 transition cursor-pointer">
+                            Создать и войти
+                        </button>
+                    </div>
+                    <div id="cloudSyncBadge" class="text-[10px] font-bold text-sky-300 mt-1.5">🌐 Проверка облачной синхронизации...</div>
+                    <div id="accountStatusMsg" class="text-[11px] font-bold text-amber-300 mt-1 min-h-[16px]"></div>
+                </div>
+
+                <div class="text-xs uppercase tracking-wider text-white/60 font-extrabold mb-2 text-center">Выбери сторону перед матчем</div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button id="chooseCTBtn" type="button" class="bg-black/50 border-2 border-white/15 hover:border-sky-400/60 rounded-2xl p-3 text-left transition cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="font-black text-sm sm:text-base text-sky-300">🛡️ СПЕЦНАЗ (CT)</span>
+                            <span class="hidden text-[10px] font-black bg-sky-400 text-slate-950 px-2 py-0.5 rounded-full">ВЫБРАНО</span>
+                        </div>
+                        <div class="text-[11px] text-white/65 mt-1">Винтовка слота 1: <strong class="text-sky-300">M4A1-S</strong> с глушителем.</div>
+                    </button>
+
+                    <button id="chooseTBtn" type="button" class="bg-amber-500/25 border-2 border-amber-400 rounded-2xl p-3 text-left transition cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="font-black text-sm sm:text-base text-amber-300">🔥 ТЕРРОРИСТЫ (T)</span>
+                            <span class="text-[10px] font-black bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full">ВЫБРАНО</span>
+                        </div>
+                        <div class="text-[11px] text-white/65 mt-1">Винтовка слота 1: <strong class="text-amber-300">AK-47</strong> | Азимов.</div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left mb-6 text-xs">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                    <div class="font-extrabold text-amber-300 mb-0.5">Формат 3 на 3</div>
+                    <div class="text-slate-400">Ты + 2 друга против 3 врагов в раунде</div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                    <div class="font-extrabold text-sky-300 mb-0.5">[B] Магазин</div>
+                    <div class="text-slate-400">Винтовка, AWP, броня и пельмени</div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                    <div class="font-extrabold text-rose-300 mb-0.5">[4] / [5] C4</div>
+                    <div class="text-slate-400">Пистолет и установка бомбы</div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                    <div class="font-extrabold text-emerald-300 mb-0.5">Комфортный темп</div>
+                    <div class="text-slate-400">Плавное движение и понятные перестрелки</div>
+                </div>
+            </div>
+
+            <button id="acceptMatchBtn" type="button" class="accept-btn-glow w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 font-black text-lg sm:text-xl tracking-wide uppercase hover:brightness-110 active:scale-95 transition cursor-pointer">
+                ПРИНЯТЬ ИГРУ
+            </button>
+        </div>
+    </div>
+
+    <!-- Экран завершения матча -->
+    <div id="gameOverScreen" class="hidden fixed inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+        <div class="w-full max-w-lg bg-slate-900/95 border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+            <div id="endBadge" class="inline-flex items-center gap-2 bg-rose-500/20 border border-rose-400/40 text-rose-300 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase mb-3">
+                <span>💀</span>
+                <span>МАТЧ ЗАВЕРШЁН</span>
+            </div>
+            <h2 id="endTitle" class="text-3xl sm:text-4xl font-black text-white mb-2">ТЫ ПОГИБ НА МИДУ</h2>
+            <p id="endSubtitle" class="text-slate-300 text-sm mb-6">«Репорт за грифинг, у меня лагало, я не виноват!»</p>
+
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                    <div class="text-[11px] text-slate-400 uppercase font-bold">Счёт (CT:T)</div>
+                    <div id="finalScoreMatch" class="mono-font text-xl font-black text-amber-400 mt-0.5">0 : 0</div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                    <div class="text-[11px] text-slate-400 uppercase font-bold">Фрагов</div>
+                    <div id="finalKills" class="mono-font text-xl font-black text-emerald-400 mt-0.5">0</div>
+                </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                        <div class="text-[11px] text-slate-400 uppercase font-bold">FACEIT LVL / ELO</div>
+                        <div id="finalFaceitRank" class="mono-font text-base sm:text-lg font-black text-emerald-400 mt-0.5">LVL 1 • 300</div>
+                    </div>
+            </div>
+
+            <button id="playAgainBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-base sm:text-lg uppercase tracking-wide hover:brightness-110 active:scale-95 transition cursor-pointer">
+                ИГРАТЬ СНОВА
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = 0;
+        let height = 0;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+            ensureContext() {
+                if (this.muted) return null;
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) {
+                        this.ctx = new AudioCtx();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+                return this.ctx;
+            }
+            playAcceptBeep() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+                const osc = c.createOscillator();
+                const gain = c.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(580, now);
+                osc.frequency.exponentialRampToValueAtTime(980, now + 0.14);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                osc.connect(gain);
+                gain.connect(c.destination);
+                osc.start(now);
+                osc.stop(now + 0.23);
+            }
+            playAKShot() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+
+                const bufferSize = Math.floor(c.sampleRate * 0.14);
+                const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.6);
+                }
+                const noise = c.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = c.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1150, now);
+                filter.Q.setValueAtTime(0.9, now);
+
+                const gain = c.createGain();
+                gain.gain.setValueAtTime(0.28, now);
+                gain.gain.exponentialRampToValueAtTime(0.005, now + 0.14);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(c.destination);
+                noise.start(now);
+
+                const punch = c.createOscillator();
+                const punchGain = c.createGain();
+                punch.type = 'sawtooth';
+                punch.frequency.setValueAtTime(175, now);
+                punch.frequency.exponentialRampToValueAtTime(48, now + 0.11);
+                punchGain.gain.setValueAtTime(0.22, now);
+                punchGain.gain.exponentialRampToValueAtTime(0.005, now + 0.12);
+                punch.connect(punchGain);
+                punchGain.connect(c.destination);
+                punch.start(now);
+                punch.stop(now + 0.12);
+            }
+            playSilencedShot() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+
+                const bufferSize = Math.floor(c.sampleRate * 0.09);
+                const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.2);
+                }
+                const noise = c.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = c.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1850, now);
+
+                const gain = c.createGain();
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.004, now + 0.09);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(c.destination);
+                noise.start(now);
+            }
+            playPistolShot() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+                const osc = c.createOscillator();
+                const gain = c.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(420, now);
+                osc.frequency.exponentialRampToValueAtTime(95, now + 0.08);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.004, now + 0.085);
+                osc.connect(gain);
+                gain.connect(c.destination);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            }
+            playAWPShot() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+
+                const bufferSize = Math.floor(c.sampleRate * 0.34);
+                const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.2);
+                }
+                const noise = c.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = c.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(2400, now);
+                filter.frequency.exponentialRampToValueAtTime(220, now + 0.32);
+
+                const gain = c.createGain();
+                gain.gain.setValueAtTime(0.36, now);
+                gain.gain.exponentialRampToValueAtTime(0.005, now + 0.34);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(c.destination);
+                noise.start(now);
+
+                const sub = c.createOscillator();
+                const subGain = c.createGain();
+                sub.type = 'sine';
+                sub.frequency.setValueAtTime(140, now);
+                sub.frequency.exponentialRampToValueAtTime(34, now + 0.28);
+                subGain.gain.setValueAtTime(0.32, now);
+                subGain.gain.exponentialRampToValueAtTime(0.005, now + 0.29);
+                sub.connect(subGain);
+                subGain.connect(c.destination);
+                sub.start(now);
+                sub.stop(now + 0.3);
+            }
+            playKnifeSlash() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+                const osc = c.createOscillator();
+                const gain = c.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(920, now);
+                osc.frequency.exponentialRampToValueAtTime(260, now + 0.11);
+                gain.gain.setValueAtTime(0.14, now);
+                gain.gain.exponentialRampToValueAtTime(0.004, now + 0.12);
+                osc.connect(gain);
+                gain.connect(c.destination);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            }
+            playReload() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+                const osc = c.createOscillator();
+                const gain = c.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(340, now);
+                osc.frequency.setValueAtTime(520, now + 0.08);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.004, now + 0.16);
+                osc.connect(gain);
+                gain.connect(c.destination);
+                osc.start(now);
+                osc.stop(now + 0.17);
+            }
+            playDryFire() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+                const osc = c.createOscillator();
+                const gain = c.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(220, now);
+                gain.gain.setValueAtTime(0.09, now);
+                gain.gain.exponentialRampToValueAtTime(0.002, now + 0.04);
+                osc.connect(gain);
+                gain.connect(c.destination);
+                osc.start(now);
+                osc.stop(now + 0.045);
+            }
+            playHeadshotBassBoost() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+
+                const ping = c.createOscillator();
+                const pingGain = c.createGain();
+                ping.type = 'sine';
+                ping.frequency.setValueAtTime(2150, now);
+                pingGain.gain.setValueAtTime(0.16, now);
+                pingGain.gain.exponentialRampToValueAtTime(0.003, now + 0.14);
+                ping.connect(pingGain);
+                pingGain.connect(c.destination);
+                ping.start(now);
+                ping.stop(now + 0.15);
+
+                const bass = c.createOscillator();
+                const bassGain = c.createGain();
+                bass.type = 'sawtooth';
+                bass.frequency.setValueAtTime(92, now);
+                bass.frequency.exponentialRampToValueAtTime(36, now + 0.26);
+
+                const waveShaper = c.createWaveShaper();
+                const curve = new Float32Array(256);
+                for (let i = 0; i < 256; i++) {
+                    const x = (i * 2) / 256 - 1;
+                    curve[i] = Math.tanh(x * 3.5);
+                }
+                waveShaper.curve = curve;
+
+                bassGain.gain.setValueAtTime(0.28, now);
+                bassGain.gain.exponentialRampToValueAtTime(0.005, now + 0.27);
+
+                bass.connect(waveShaper);
+                waveShaper.connect(bassGain);
+                bassGain.connect(c.destination);
+                bass.start(now);
+                bass.stop(now + 0.28);
+            }
+            playFlashbangRing() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+                const ring = c.createOscillator();
+                const gain = c.createGain();
+                ring.type = 'sine';
+                ring.frequency.setValueAtTime(2950, now);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+                ring.connect(gain);
+                gain.connect(c.destination);
+                ring.start(now);
+                ring.stop(now + 1.4);
+            }
+            playBombBeep() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+                const osc = c.createOscillator();
+                const gain = c.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(1450, now);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.002, now + 0.08);
+                osc.connect(gain);
+                gain.connect(c.destination);
+                osc.start(now);
+                osc.stop(now + 0.085);
+            }
+            playBombExplosion() {
+                const c = this.ensureContext();
+                if (!c) return;
+                const now = c.currentTime;
+                const bufferSize = Math.floor(c.sampleRate * 0.55);
+                const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.1);
+                }
+                const noise = c.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = c.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(900, now);
+                filter.frequency.exponentialRampToValueAtTime(80, now + 0.52);
+
+                const gain = c.createGain();
+                gain.gain.setValueAtTime(0.4, now);
+                gain.gain.exponentialRampToValueAtTime(0.005, now + 0.55);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(c.destination);
+                noise.start(now);
+            }
+        }
+
+        const sfx = new SoundFX();
+
+        const TOTAL_ROUNDS = 5;
+
+        const WEAPONS = {
+            1: {
+                id: 1,
+                name: "AK-47",
+                skin: "AK-47 | Азимов",
+                wear: "Закалённый в боях • StatTrak™ 000228",
+                price: 2700,
+                clipSize: 30,
+                reserveMax: 90,
+                fireRate: 120,
+                reloadTime: 1450,
+                damage: 42,
+                headshotMult: 3.2,
+                recoilKick: 14,
+                auto: true
+            },
+            2: {
+                id: 2,
+                name: "AWP",
+                skin: "AWP | История о драконе",
+                wear: "Прямо с завода • Ваншот в тело и голову",
+                price: 4750,
+                clipSize: 5,
+                reserveMax: 30,
+                fireRate: 920,
+                reloadTime: 1850,
+                damage: 135,
+                headshotMult: 2.5,
+                recoilKick: 22,
+                auto: false
+            },
+            3: {
+                id: 3,
+                name: "Керамбит",
+                skin: "Керамбит | Градиент",
+                wear: "99% Fade • Ближний бой и бег",
+                price: 0,
+                clipSize: Infinity,
+                reserveMax: Infinity,
+                fireRate: 360,
+                reloadTime: 0,
+                damage: 55,
+                headshotMult: 1.5,
+                recoilKick: 6,
+                auto: false
+            },
+            4: {
+                id: 4,
+                name: "Пистолет",
+                skin: "USP-S / Glock-18 | Тактик",
+                wear: "Стартовый пистолет • Всегда в слоте [4]",
+                price: 0,
+                clipSize: 12,
+                reserveMax: 48,
+                fireRate: 180,
+                reloadTime: 1050,
+                damage: 28,
+                headshotMult: 2.8,
+                recoilKick: 8,
+                auto: false
+            },
+            5: {
+                id: 5,
+                name: "C4",
+                skin: "Бомба C4 • Установка на пленте",
+                wear: "Нажми ЛКМ в слоте [5] для установки",
+                price: 0,
+                clipSize: 1,
+                reserveMax: 1,
+                fireRate: 500,
+                reloadTime: 0,
+                damage: 0,
+                headshotMult: 1,
+                recoilKick: 0,
+                auto: false
+            }
+        };
+
+        const FRIEND_PROFILES = [
+            {
+                name: "САНЁК_БРАТ",
+                phrase: "Залетаем мид, я прикрою!",
+                killPhrase: "МИНУС ОДИН! Я ЖЕ ГОВОРИЛ!"
+            },
+            {
+                name: "Димон_Флешка",
+                phrase: "Кидаю хаешку, не слепните!",
+                killPhrase: "ОЙ, Я ПОПАЛ?! КРАСИВО!"
+            }
+        ];
+
+        const ENEMY_ARCHETYPES = [
+            {
+                type: "silver_p90",
+                label: "P90 Раш",
+                names: ["xX_P90_Rush_Xx", "B_RUSH_ONLY", "Pro_Ne_Ya"],
+                hp: 85,
+                speed: 1.5,
+                shootInterval: 1150,
+                damage: 13,
+                reward: 180,
+                bodyColor: "#dc2626",
+                headColor: "#fca5a5",
+                phrase: "P90 БЕЗ ОСТАНОВКИ!"
+            },
+            {
+                type: "awp_camper",
+                label: "AWP Опорник",
+                names: ["Mid_Awp_Only_1337", "Sniper_Krasava", "OneTapKing"],
+                hp: 95,
+                speed: 0.9,
+                shootInterval: 1650,
+                damage: 34,
+                reward: 240,
+                bodyColor: "#991b1b",
+                headColor: "#fed7aa",
+                phrase: "МИД ЗАКРЫТ!"
+            },
+            {
+                type: "smurf_crouch",
+                label: "Смурф",
+                names: ["Smurf_10LVL", "FaceitGod_RU", "AimLab_Bot"],
+                hp: 105,
+                speed: 1.25,
+                shootInterval: 950,
+                damage: 17,
+                reward: 220,
+                bodyColor: "#b91c1c",
+                headColor: "#fde68a",
+                phrase: "Слишком легко для ММ."
+            },
+            {
+                type: "spinbot_hacker",
+                label: "Крутилка",
+                names: ["S P I N B O T", "HVH_Legend", "360_Spin"],
+                hp: 110,
+                speed: 1.65,
+                shootInterval: 880,
+                damage: 19,
+                reward: 280,
+                bodyColor: "#7e22ce",
+                headColor: "#f0abfc",
+                phrase: "360 градус — норма!"
+            }
+        ];
+
+        const state = {
+            running: false,
+            gameOver: false,
+            buyMenuOpen: false,
+            playerSide: "T",
+            round: 1,
+            roundTransition: false,
+            roundTransitionTimer: 0,
+            scoreCT: 0,
+            scoreT: 0,
+            money: 2800,
+            elo: 300,
+            ownedWeapons: { 1: false, 2: false, 3: true, 4: true, 5: true },
+            weaponId: 4,
+            ammo: {
+                1: { clip: 30, reserve: 90 },
+                2: { clip: 5, reserve: 30 },
+                3: { clip: Infinity, reserve: Infinity },
+                4: { clip: 12, reserve: 48 },
+                5: { clip: 1, reserve: 1 }
+            },
+            reloading: false,
+            reloadStart: 0,
+            lastShotTime: 0,
+            mouseDown: false,
+            mouseX: width * 0.5,
+            mouseY: height * 0.5,
+            scoped: false,
+            inspecting: false,
+            inspectStart: 0,
+            recoilOffsetY: 0,
+            muzzleFlash: 0,
+            knifeSwing: 0,
+            screenShake: 0,
+            hp: 100,
+            armor: 50,
+            kills: 0,
+            headshots: 0,
+            score: 0,
+            streak: 0,
+            ping: 24,
+            highPingActive: false,
+            highPingTimer: 0,
+            nextHighPingAt: 9.5,
+            flashAlpha: 0,
+            nextSelfFlashAt: 13.5,
+            bombPlanted: false,
+            bombTimer: 0,
+            bombBeepAccum: 0,
+            enemies: [],
+            friends: [],
+            enemiesToSpawnInRound: 3,
+            spawnTimer: 0,
+            tracers: [],
+            casings: [],
+            floatingTexts: [],
+            killfeed: [],
+            chatMessages: [],
+            chatTimer: 4.5,
+            selectedAccount: "",
+            lastFrameTime: 0
+        };
+
+        const ACCOUNTS_STORAGE_KEY = "cs2_m3z1k_accounts_v1";
+        const ACTIVE_ACCOUNT_KEY = "cs2_m3z1k_active_account_v1";
+        const REMOTE_BUCKET_KEY = "cs2_m3z1k_global_accounts_v2";
+        const REMOTE_ENDPOINTS = [
+            `https://kvdb.io/A2b9XkLmPq7RtVwYz4N8c1/${REMOTE_BUCKET_KEY}`,
+            `https://api.keyvalue.xyz/3e8a9c12/${REMOTE_BUCKET_KEY}`
+        ];
+        const memoryStorageFallback = {};
+
+        let cloudDb = null;
+        let cloudAuth = null;
+        let cloudUser = null;
+        let cloudAppId = "default-app-id";
+        let cloudReadyPromise = null;
+        let cloudAvailable = false;
+
+        function setCloudSyncBadge(text, ok = true) {
+            const badge = document.getElementById('cloudSyncBadge');
+            if (!badge) return;
+            badge.textContent = text;
+            badge.className = `text-[10px] font-bold mt-1.5 ${ok ? 'text-emerald-300' : 'text-amber-300'}`;
+        }
+
+        function getAccountDocId(nickname) {
+            const normalized = String(nickname || "").trim().toLowerCase();
+            return encodeURIComponent(normalized);
+        }
+
+        function withTimeout(promise, ms = 3500) {
+            return Promise.race([
+                promise,
+                new Promise((resolve) => setTimeout(() => resolve(null), ms))
+            ]);
+        }
+
+        function isOfflineOrLocalFile() {
+            const isFileProto = typeof window !== "undefined" && window.location && window.location.protocol === "file:";
+            const isBrowserOffline = typeof navigator !== "undefined" && navigator.onLine === false;
+            return isFileProto || isBrowserOffline;
+        }
+
+        async function fetchRemoteAccountsMap() {
+            if (isOfflineOrLocalFile()) {
+                setCloudSyncBadge("📴 Оффлайн / локальный файл: работают локальные сохранения", false);
+                return null;
+            }
+            for (const endpoint of REMOTE_ENDPOINTS) {
+                try {
+                    const url = `${endpoint}?t=${Date.now()}`;
+                    const resp = await withTimeout(fetch(url, {
+                        method: "GET",
+                        headers: { "Accept": "application/json, text/plain, */*" },
+                        cache: "no-store"
+                    }), 3500);
+                    if (!resp) continue;
+                    if (resp.status === 404) {
+                        cloudAvailable = true;
+                        setCloudSyncBadge("🌐 Облако подключено: аккаунты синхронизируются между устройствами", true);
+                        return {};
+                    }
+                    if (!resp.ok) continue;
+                    let rawText = await resp.text();
+                    if (!rawText || rawText.trim() === "" || rawText.trim() === "null") {
+                        cloudAvailable = true;
+                        setCloudSyncBadge("🌐 Облако подключено: аккаунты синхронизируются между устройствами", true);
+                        return {};
+                    }
+                    rawText = rawText.trim();
+                    if (rawText.startsWith('"') && rawText.endsWith('"')) {
+                        rawText = JSON.parse(rawText);
+                    }
+                    const parsed = typeof rawText === "string" ? JSON.parse(rawText) : rawText;
+                    if (parsed && typeof parsed === "object") {
+                        cloudAvailable = true;
+                        setCloudSyncBadge("🌐 Облако подключено: аккаунты синхронизируются между устройствами", true);
+                        return parsed;
+                    }
+                } catch (_) {}
+            }
+            setCloudSyncBadge("⚠️ Облачный сервер недоступен (сохранение только на этом устройстве)", false);
+            return null;
+        }
+
+        async function pushRemoteAccountsMap(mergedMap) {
+            if (isOfflineOrLocalFile()) return false;
+            const bodyStr = JSON.stringify(mergedMap);
+            for (const endpoint of REMOTE_ENDPOINTS) {
+                try {
+                    const resp = await withTimeout(fetch(endpoint, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+                        body: bodyStr
+                    }), 3500);
+                    if (resp && resp.ok) {
+                        cloudAvailable = true;
+                        setCloudSyncBadge("🌐 Облако подключено: аккаунты синхронизируются между устройствами", true);
+                        return true;
+                    }
+                } catch (_) {}
+            }
+            return false;
+        }
+
+        async function ensureCloudAuth(forceRetry = false) {
+            if (isOfflineOrLocalFile()) {
+                cloudAvailable = false;
+                return null;
+            }
+            if (cloudReadyPromise && !forceRetry) return cloudReadyPromise;
+            cloudReadyPromise = (async () => {
+                try {
+                    if (typeof __firebase_config === "undefined" || !__firebase_config) {
+                        cloudAvailable = false;
+                        return null;
+                    }
+                    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+                    const { getAuth, signInAnonymously, signInWithCustomToken } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+                    const { getFirestore, doc, getDoc, setDoc, getDocs, collection } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    cloudAppId = typeof __app_id !== "undefined" && __app_id ? __app_id : "default-app-id";
+                    const app = initializeApp(firebaseConfig);
+                    cloudAuth = getAuth(app);
+                    cloudDb = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                        await withTimeout(signInWithCustomToken(cloudAuth, __initial_auth_token), 2500);
+                    } else {
+                        await withTimeout(signInAnonymously(cloudAuth), 2500);
+                    }
+
+                    cloudUser = cloudAuth.currentUser;
+                    cloudAvailable = Boolean(cloudUser && cloudDb);
+                    return cloudAvailable ? { db: cloudDb, doc, getDoc, setDoc, getDocs, collection } : null;
+                } catch (_) {
+                    cloudAvailable = false;
+                    return null;
+                }
+            })();
+            return cloudReadyPromise;
+        }
+
+        function safeReadStorage(key) {
+            try {
+                const v = window.localStorage.getItem(key);
+                if (v !== null) return v;
+            } catch (_) {}
+            if (Object.prototype.hasOwnProperty.call(memoryStorageFallback, key)) {
+                return memoryStorageFallback[key];
+            }
+            try {
+                if (window.name && window.name.startsWith("CS2_M3Z1K_STORE:")) {
+                    const parsed = JSON.parse(window.name.slice("CS2_M3Z1K_STORE:".length));
+                    if (parsed && Object.prototype.hasOwnProperty.call(parsed, key)) {
+                        return parsed[key];
+                    }
+                }
+            } catch (_) {}
+            return null;
+        }
+
+        function safeWriteStorage(key, value) {
+            memoryStorageFallback[key] = value;
+            try {
+                window.localStorage.setItem(key, value);
+            } catch (_) {}
+            try {
+                let store = {};
+                if (window.name && window.name.startsWith("CS2_M3Z1K_STORE:")) {
+                    store = JSON.parse(window.name.slice("CS2_M3Z1K_STORE:".length)) || {};
+                }
+                store[key] = value;
+                window.name = "CS2_M3Z1K_STORE:" + JSON.stringify(store);
+            } catch (_) {}
+        }
+
+        function safeRemoveStorage(key) {
+            delete memoryStorageFallback[key];
+            try {
+                window.localStorage.removeItem(key);
+            } catch (_) {}
+            try {
+                if (window.name && window.name.startsWith("CS2_M3Z1K_STORE:")) {
+                    const store = JSON.parse(window.name.slice("CS2_M3Z1K_STORE:".length)) || {};
+                    delete store[key];
+                    window.name = "CS2_M3Z1K_STORE:" + JSON.stringify(store);
+                }
+            } catch (_) {}
+        }
+
+        function loadAccountsMap() {
+            try {
+                const raw = safeReadStorage(ACCOUNTS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === "object" ? parsed : {};
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function saveAccountsMap(map) {
+            safeWriteStorage(ACCOUNTS_STORAGE_KEY, JSON.stringify(map));
+        }
+
+        function setAccountMessage(text, ok = true) {
+            const box = document.getElementById('accountStatusMsg');
+            if (!box) return;
+            box.textContent = text;
+            box.className = `text-[11px] font-bold mt-2 min-h-[16px] ${ok ? 'text-emerald-300' : 'text-rose-400'}`;
+        }
+
+        function applyAccountProfileToState(nickname, profile) {
+            state.selectedAccount = nickname;
+            state.elo = typeof profile.elo === "number" ? profile.elo : 300;
+            state.money = typeof profile.money === "number" ? profile.money : 2800;
+            state.kills = typeof profile.kills === "number" ? profile.kills : 0;
+            state.headshots = typeof profile.headshots === "number" ? profile.headshots : 0;
+            if (profile.playerSide === "CT" || profile.playerSide === "T") {
+                selectSide(profile.playerSide);
+            }
+            refreshAccountUI();
+        }
+
+        async function fetchCloudAccount(nickname) {
+            if (isOfflineOrLocalFile()) return null;
+            const remoteMap = await fetchRemoteAccountsMap();
+            if (remoteMap && typeof remoteMap === "object") {
+                const matchKey = Object.keys(remoteMap).find(k => k.toLowerCase() === nickname.toLowerCase());
+                if (matchKey && remoteMap[matchKey]) {
+                    return { nickname: matchKey, ...remoteMap[matchKey] };
+                }
+            }
+            const cloud = await ensureCloudAuth();
+            if (!cloud) return null;
+            try {
+                const ref = cloud.doc(cloud.db, 'artifacts', cloudAppId, 'public', 'data', 'm3z1k_accounts', getAccountDocId(nickname));
+                const snap = await withTimeout(cloud.getDoc(ref), 2500);
+                if (snap && snap.exists()) {
+                    return snap.data();
+                }
+            } catch (_) {}
+            return null;
+        }
+
+        async function saveCloudAccount(nickname, profile) {
+            if (isOfflineOrLocalFile()) return false;
+            let savedOk = false;
+            const remoteMap = (await fetchRemoteAccountsMap()) || {};
+            const localMap = loadAccountsMap();
+            const merged = { ...remoteMap, ...localMap, [nickname]: { nickname, ...profile } };
+            if (await pushRemoteAccountsMap(merged)) {
+                savedOk = true;
+            }
+            const cloud = await ensureCloudAuth();
+            if (!cloud) return savedOk;
+            try {
+                const ref = cloud.doc(cloud.db, 'artifacts', cloudAppId, 'public', 'data', 'm3z1k_accounts', getAccountDocId(nickname));
+                const res = await withTimeout(cloud.setDoc(ref, { nickname, ...profile }), 2500);
+                if (res !== null) savedOk = true;
+            } catch (_) {}
+            return savedOk;
+        }
+
+        async function fetchAllCloudAccountNames() {
+            if (isOfflineOrLocalFile()) return [];
+            const list = [];
+            const seen = new Set();
+            const remoteMap = await fetchRemoteAccountsMap();
+            if (remoteMap && typeof remoteMap === "object") {
+                const localMap = loadAccountsMap();
+                let localChanged = false;
+                for (const [k, v] of Object.entries(remoteMap)) {
+                    if (v && typeof v === "object") {
+                        seen.add(k.toLowerCase());
+                        list.push({ nickname: k, elo: v.elo ?? 300 });
+                        if (!localMap[k] || (v.updatedAt || 0) >= (localMap[k].updatedAt || 0)) {
+                            localMap[k] = v;
+                            localChanged = true;
+                        }
+                    }
+                }
+                if (localChanged) saveAccountsMap(localMap);
+            }
+            const cloud = await ensureCloudAuth();
+            if (!cloud) return list;
+            try {
+                const colRef = cloud.collection(cloud.db, 'artifacts', cloudAppId, 'public', 'data', 'm3z1k_accounts');
+                const snap = await withTimeout(cloud.getDocs(colRef), 2500);
+                if (!snap) return list;
+                snap.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if (data && data.nickname && !seen.has(data.nickname.toLowerCase())) {
+                        seen.add(data.nickname.toLowerCase());
+                        list.push({ nickname: data.nickname, elo: data.elo ?? 300 });
+                    }
+                });
+                return list;
+            } catch (_) {
+                return list;
+            }
+        }
+
+        async function refreshAccountUI() {
+            const label = document.getElementById('currentAccountLabel');
+            const select = document.getElementById('savedAccountsSelect');
+            const logoutBtn = document.getElementById('logoutAccountBtn');
+            const accounts = loadAccountsMap();
+            const cloudList = isOfflineOrLocalFile() ? [] : await fetchAllCloudAccountNames();
+            const mergedMap = { ...accounts };
+
+            for (const item of cloudList) {
+                if (!mergedMap[item.nickname]) {
+                    mergedMap[item.nickname] = { elo: item.elo };
+                }
+            }
+            const names = Object.keys(mergedMap);
+
+            if (label) {
+                if (state.selectedAccount) {
+                    const rank = getFaceitRankInfo(state.elo);
+                    label.textContent = `${state.selectedAccount} • LVL ${rank.level} (${state.elo} ELO) • $${state.money}`;
+                    label.className = 'text-sm font-black text-emerald-300';
+                } else {
+                    label.textContent = 'Гость (введите ник и пароль для входа)';
+                    label.className = 'text-sm font-black text-amber-300';
+                }
+            }
+
+            if (logoutBtn) {
+                if (state.selectedAccount) logoutBtn.classList.remove('hidden');
+                else logoutBtn.classList.add('hidden');
+            }
+
+            if (select) {
+                const prevVal = select.value;
+                select.innerHTML = '<option value="">Выбрать аккаунт (потребуется пароль)...</option>';
+                for (const name of names) {
+                    const opt = document.createElement('option');
+                    opt.value = name;
+                    const p = mergedMap[name] || {};
+                    const r = getFaceitRankInfo(p.elo ?? 300);
+                    opt.textContent = `${name} (LVL ${r.level} • ${p.elo ?? 300} ELO)`;
+                    select.appendChild(opt);
+                }
+                if (prevVal && names.includes(prevVal)) {
+                    select.value = prevVal;
+                }
+            }
+        }
+
+        async function handleCreateAccount() {
+            const nickInput = document.getElementById('accountNicknameInput');
+            const pinInput = document.getElementById('accountPinInput');
+            const nickname = (nickInput ? nickInput.value : "").trim();
+            const pin = pinInput ? pinInput.value : "";
+
+            if (!nickname || nickname.length < 2) {
+                setAccountMessage("Введите никнейм минимум из 2 символов.", false);
+                return;
+            }
+            if (!pin || pin.length < 2) {
+                setAccountMessage("Обязательно задайте пароль (от 2 символов).", false);
+                return;
+            }
+
+            setAccountMessage("Проверяем уникальность аккаунта...", true);
+            const accounts = loadAccountsMap();
+            const localMatch = Object.keys(accounts).find(k => k.toLowerCase() === nickname.toLowerCase());
+            const cloudExisting = await fetchCloudAccount(nickname);
+            if (localMatch || cloudExisting) {
+                const existingNick = cloudExisting?.nickname || localMatch || nickname;
+                if (cloudExisting) {
+                    accounts[existingNick] = cloudExisting;
+                    saveAccountsMap(accounts);
+                }
+                await refreshAccountUI();
+                setAccountMessage(`Аккаунт «${existingNick}» уже существует! Введите его пароль и нажмите «Войти».`, false);
+                return;
+            }
+
+            const newProfile = {
+                pin,
+                elo: 300,
+                money: 2800,
+                kills: 0,
+                headshots: 0,
+                playerSide: state.playerSide,
+                updatedAt: Date.now()
+            };
+            accounts[nickname] = newProfile;
+            saveAccountsMap(accounts);
+            const savedRemote = await saveCloudAccount(nickname, newProfile);
+            safeWriteStorage(ACTIVE_ACCOUNT_KEY, nickname);
+
+            if (nickInput) nickInput.value = "";
+            if (pinInput) pinInput.value = "";
+            applyAccountProfileToState(nickname, newProfile);
+            if (savedRemote) {
+                setAccountMessage(`Аккаунт «${nickname}» создан и сохранён в облаке! Старт с Level 1 (300 ELO).`, true);
+            } else {
+                setAccountMessage(`Аккаунт «${nickname}» создан локально (оффлайн-режим). Старт с Level 1 (300 ELO).`, true);
+            }
+        }
+
+        async function handleLoginAccount() {
+            const select = document.getElementById('savedAccountsSelect');
+            const nickInput = document.getElementById('accountNicknameInput');
+            const pinInput = document.getElementById('accountPinInput');
+            const chosenNick = ((select && select.value) || (nickInput && nickInput.value) || "").trim();
+            const enteredPin = pinInput ? pinInput.value : "";
+
+            if (!chosenNick) {
+                setAccountMessage("Выберите аккаунт из списка или введите никнейм.", false);
+                return;
+            }
+            if (!enteredPin) {
+                setAccountMessage("Введите пароль от аккаунта для входа.", false);
+                return;
+            }
+
+            const accounts = loadAccountsMap();
+            const localKey = Object.keys(accounts).find(k => k.toLowerCase() === chosenNick.toLowerCase());
+            let profile = localKey ? accounts[localKey] : null;
+            let resolvedNick = localKey || chosenNick;
+
+            if (!isOfflineOrLocalFile()) {
+                const cloudProfile = await fetchCloudAccount(chosenNick);
+                if (cloudProfile) {
+                    profile = cloudProfile;
+                    resolvedNick = cloudProfile.nickname || resolvedNick;
+                }
+            }
+
+            if (!profile) {
+                setAccountMessage(`Аккаунт «${chosenNick}» не найден.`, false);
+                return;
+            }
+            if (String(profile.pin || "") !== String(enteredPin)) {
+                setAccountMessage("Неверный пароль от аккаунта!", false);
+                return;
+            }
+
+            accounts[resolvedNick] = profile;
+            saveAccountsMap(accounts);
+            safeWriteStorage(ACTIVE_ACCOUNT_KEY, resolvedNick);
+            if (pinInput) pinInput.value = "";
+            applyAccountProfileToState(resolvedNick, profile);
+            setAccountMessage(`Вы вошли в аккаунт «${resolvedNick}»!`, true);
+        }
+
+        function handleLogoutAccount() {
+            state.selectedAccount = "";
+            safeRemoveStorage(ACTIVE_ACCOUNT_KEY);
+            refreshAccountUI();
+            setAccountMessage("Вы вышли из аккаунта.", true);
+        }
+
+        function getPrimaryRifle() {
+            if (state.playerSide === "CT") {
+                return {
+                    ...WEAPONS[1],
+                    name: "M4A1-S",
+                    skin: "M4A1-S | Поток информации",
+                    wear: "Прямо с завода • С глушителем",
+                    price: 2900,
+                    clipSize: 25,
+                    reserveMax: 75,
+                    fireRate: 105,
+                    damage: 38,
+                    recoilKick: 10
+                };
+            }
+            return WEAPONS[1];
+        }
+
+        function syncSideUI() {
+            const rifle = getPrimaryRifle();
+            const sideBadge = document.getElementById('sideBadge');
+            const hintSlot1Label = document.getElementById('hintSlot1Label');
+            const slot1Title = document.getElementById('slot1Title');
+            const shopRifleTitle = document.getElementById('shopRifleTitle');
+            const shopRifleDesc = document.getElementById('shopRifleDesc');
+
+            if (sideBadge) {
+                if (state.playerSide === "CT") {
+                    sideBadge.textContent = "CT • СПЕЦНАЗ";
+                    sideBadge.className = "px-2 py-0.5 rounded-lg text-[11px] font-black uppercase bg-sky-500/20 text-sky-300 border border-sky-400/40";
+                } else {
+                    sideBadge.textContent = "T • ТЕРРОРИСТЫ";
+                    sideBadge.className = "px-2 py-0.5 rounded-lg text-[11px] font-black uppercase bg-amber-500/20 text-amber-300 border border-amber-400/40";
+                }
+            }
+            if (hintSlot1Label) hintSlot1Label.textContent = rifle.name;
+            if (slot1Title) slot1Title.textContent = rifle.name;
+            if (shopRifleTitle) shopRifleTitle.textContent = `1. ${rifle.skin}`;
+            if (shopRifleDesc) {
+                shopRifleDesc.textContent = state.playerSide === "CT"
+                    ? "Бесшумная точная винтовка спецназа с минимальной отдачей."
+                    : "Автомат для жёстких зажимов и ваншотов в голову.";
+            }
+        }
+
+        function restoreLastAccountOnLoad() {
+            refreshAccountUI();
+        }
+
+        function saveCurrentAccountProgress() {
+            if (!state.selectedAccount) return;
+            const accounts = loadAccountsMap();
+            const existing = accounts[state.selectedAccount] || {};
+            const updatedProfile = {
+                pin: existing.pin || "",
+                elo: Math.round(state.elo),
+                money: Math.round(state.money),
+                kills: Math.round(state.kills),
+                headshots: Math.round(state.headshots),
+                playerSide: state.playerSide,
+                updatedAt: Date.now()
+            };
+            accounts[state.selectedAccount] = updatedProfile;
+            saveAccountsMap(accounts);
+            safeWriteStorage(ACTIVE_ACCOUNT_KEY, state.selectedAccount);
+            saveCloudAccount(state.selectedAccount, updatedProfile);
+            refreshAccountUI();
+        }
+
+        const el = {
+            hud: document.getElementById('hud'),
+            startScreen: document.getElementById('startScreen'),
+            gameOverScreen: document.getElementById('gameOverScreen'),
+            buyMenuModal: document.getElementById('buyMenuModal'),
+            shopMoneyValue: document.getElementById('shopMoneyValue'),
+            shopFeedback: document.getElementById('shopFeedback'),
+            statusAK: document.getElementById('statusAK'),
+            statusAWP: document.getElementById('statusAWP'),
+            statusArmor: document.getElementById('statusArmor'),
+            statusSupply: document.getElementById('statusSupply'),
+            roundValue: document.getElementById('roundValue'),
+            scoreCT: document.getElementById('scoreCT'),
+            scoreT: document.getElementById('scoreT'),
+            pingValue: document.getElementById('pingValue'),
+            killsValue: document.getElementById('killsValue'),
+            enemiesLeftValue: document.getElementById('enemiesLeftValue'),
+            bombHudBadge: document.getElementById('bombHudBadge'),
+            bombTimerText: document.getElementById('bombTimerText'),
+            friendsAliveCount: document.getElementById('friendsAliveCount'),
+            weaponName: document.getElementById('weaponName'),
+            reloadStatus: document.getElementById('reloadStatus'),
+            ammoClip: document.getElementById('ammoClip'),
+            ammoReserve: document.getElementById('ammoReserve'),
+            slot1: document.getElementById('slot1'),
+            slot2: document.getElementById('slot2'),
+            slot3: document.getElementById('slot3'),
+            slot4: document.getElementById('slot4'),
+            slot5: document.getElementById('slot5'),
+            killfeed: document.getElementById('killfeed'),
+            chatMessages: document.getElementById('chatMessages'),
+            pingWarningOverlay: document.getElementById('pingWarningOverlay'),
+            flashOverlay: document.getElementById('flashOverlay'),
+            inspectBanner: document.getElementById('inspectBanner'),
+            inspectSkinTitle: document.getElementById('inspectSkinTitle'),
+            inspectSkinWear: document.getElementById('inspectSkinWear'),
+            roundBanner: document.getElementById('roundBanner'),
+            roundBannerTitle: document.getElementById('roundBannerTitle'),
+            roundBannerSub: document.getElementById('roundBannerSub'),
+            endBadge: document.getElementById('endBadge'),
+            endTitle: document.getElementById('endTitle'),
+            endSubtitle: document.getElementById('endSubtitle'),
+            finalScoreMatch: document.getElementById('finalScoreMatch'),
+            finalKills: document.getElementById('finalKills'),
+            finalHeadshots: document.getElementById('finalHeadshots'),
+            finalFaceitRank: document.getElementById('finalFaceitRank'),
+            faceitLevelArc: document.getElementById('faceitLevelArc'),
+            faceitLvlCircleNum: document.getElementById('faceitLvlCircleNum'),
+            faceitLvlText: document.getElementById('faceitLvlText'),
+            faceitEloText: document.getElementById('faceitEloText'),
+            acceptMatchBtn: document.getElementById('acceptMatchBtn'),
+            playAgainBtn: document.getElementById('playAgainBtn'),
+            chooseCTBtn: document.getElementById('chooseCTBtn'),
+            chooseTBtn: document.getElementById('chooseTBtn'),
+            exitToMenuBtn: document.getElementById('exitToMenuBtn'),
+            openShopHudBtn: document.getElementById('openShopHudBtn'),
+            closeShopBtn: document.getElementById('closeShopBtn'),
+            buyAKBtn: document.getElementById('buyAKBtn'),
+            buyAWPBtn: document.getElementById('buyAWPBtn'),
+            buyArmorBtn: document.getElementById('buyArmorBtn'),
+            buySupplyBtn: document.getElementById('buySupplyBtn')
+        };
+
+        function pushChat(sender, text, colorClass = "text-amber-200") {
+            state.chatMessages.push({ sender, text, colorClass });
+            if (state.chatMessages.length > 5) {
+                state.chatMessages.shift();
+            }
+            renderChat();
+        }
+
+        function renderChat() {
+            el.chatMessages.innerHTML = '';
+            for (const msg of state.chatMessages) {
+                const row = document.createElement('div');
+                row.className = 'leading-snug break-words';
+                const nameSpan = document.createElement('span');
+                nameSpan.className = `font-extrabold ${msg.colorClass}`;
+                nameSpan.textContent = `${msg.sender}: `;
+                const textSpan = document.createElement('span');
+                textSpan.className = 'text-white/90 font-medium';
+                textSpan.textContent = msg.text;
+                row.appendChild(nameSpan);
+                row.appendChild(textSpan);
+                el.chatMessages.appendChild(row);
+            }
+        }
+
+        function pushKillfeed(killer, victim, weaponLabel, headshot) {
+            state.killfeed.unshift({ killer, victim, weaponLabel, headshot });
+            if (state.killfeed.length > 4) {
+                state.killfeed.pop();
+            }
+            renderKillfeed();
+        }
+
+        function renderKillfeed() {
+            el.killfeed.innerHTML = '';
+            for (const item of state.killfeed) {
+                const badge = document.createElement('div');
+                badge.className = 'bg-black/75 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg';
+
+                const kSpan = document.createElement('span');
+                kSpan.className = 'text-amber-300 font-extrabold';
+                kSpan.textContent = item.killer;
+
+                const wSpan = document.createElement('span');
+                wSpan.className = 'text-white/60 mono-font text-[11px]';
+                wSpan.textContent = `[${item.weaponLabel}]`;
+
+                const vSpan = document.createElement('span');
+                vSpan.className = 'text-rose-400 font-extrabold';
+                vSpan.textContent = item.victim;
+
+                badge.appendChild(kSpan);
+                badge.appendChild(wSpan);
+                badge.appendChild(vSpan);
+
+                if (item.headshot) {
+                    const hsSpan = document.createElement('span');
+                    hsSpan.className = 'text-amber-400 font-black text-[11px]';
+                    hsSpan.textContent = '💀 HS';
+                    badge.appendChild(hsSpan);
+                }
+                el.killfeed.appendChild(badge);
+            }
+        }
+
+        function addFloatingText(x, y, text, color = "#fde047", scale = 1) {
+            state.floatingTexts.push({
+                x,
+                y,
+                vy: -55,
+                text,
+                color,
+                scale,
+                alpha: 1,
+                life: 1.05
+            });
+        }
+
+        function updateShopUI() {
+            const rifle = getPrimaryRifle();
+            el.shopMoneyValue.textContent = `$${state.money}`;
+
+            if (state.ownedWeapons[1]) {
+                el.statusAK.textContent = `В инвентаре (нажми чтобы взять ${rifle.name})`;
+                el.statusAK.className = 'text-[11px] font-extrabold text-emerald-400';
+            } else if (state.money >= rifle.price) {
+                el.statusAK.textContent = `Купить за $${rifle.price}`;
+                el.statusAK.className = 'text-[11px] font-extrabold text-sky-300';
+            } else {
+                el.statusAK.textContent = `Не хватает $${rifle.price - state.money}`;
+                el.statusAK.className = 'text-[11px] font-extrabold text-rose-400';
+            }
+
+            if (state.ownedWeapons[2]) {
+                el.statusAWP.textContent = 'В инвентаре (нажми чтобы взять AWP)';
+                el.statusAWP.className = 'text-[11px] font-extrabold text-emerald-400';
+            } else if (state.money >= WEAPONS[2].price) {
+                el.statusAWP.textContent = 'Купить за $4750';
+                el.statusAWP.className = 'text-[11px] font-extrabold text-sky-300';
+            } else {
+                el.statusAWP.textContent = `Не хватает $${WEAPONS[2].price - state.money}`;
+                el.statusAWP.className = 'text-[11px] font-extrabold text-rose-400';
+            }
+
+            if (state.armor >= 100) {
+                el.statusArmor.textContent = 'Броня уже 100/100';
+                el.statusArmor.className = 'text-[11px] font-extrabold text-emerald-400';
+            } else if (state.money >= 1000) {
+                el.statusArmor.textContent = 'Купить за $1000';
+                el.statusArmor.className = 'text-[11px] font-extrabold text-sky-300';
+            } else {
+                el.statusArmor.textContent = `Не хватает $${1000 - state.money}`;
+                el.statusArmor.className = 'text-[11px] font-extrabold text-rose-400';
+            }
+
+            if (state.money >= 650) {
+                el.statusSupply.textContent = 'Купить за $650';
+                el.statusSupply.className = 'text-[11px] font-extrabold text-sky-300';
+            } else {
+                el.statusSupply.textContent = `Не хватает $${650 - state.money}`;
+                el.statusSupply.className = 'text-[11px] font-extrabold text-rose-400';
+            }
+        }
+
+        function showShopFeedback(msg, ok = true) {
+            el.shopFeedback.textContent = msg;
+            el.shopFeedback.className = `min-h-[20px] text-xs font-bold mb-3 ${ok ? 'text-emerald-300' : 'text-rose-400'}`;
+        }
+
+        function toggleBuyMenu(forceState) {
+            if (!state.running || state.gameOver) return;
+            const nextOpen = typeof forceState === 'boolean' ? forceState : !state.buyMenuOpen;
+            state.buyMenuOpen = nextOpen;
+            state.mouseDown = false;
+            if (nextOpen) {
+                state.scoped = false;
+                state.inspecting = false;
+                el.inspectBanner.classList.add('hidden');
+                el.shopFeedback.textContent = '';
+                updateShopUI();
+                el.buyMenuModal.classList.remove('hidden');
+                document.body.classList.add('menu-active');
+            } else {
+                el.buyMenuModal.classList.add('hidden');
+                document.body.classList.remove('menu-active');
+            }
+        }
+
+        function updateHUD() {
+            const rifle = getPrimaryRifle();
+            if (el.roundValue) el.roundValue.textContent = `${state.round}`;
+            if (el.scoreCT) el.scoreCT.textContent = `${state.scoreCT}`;
+            if (el.scoreT) el.scoreT.textContent = `${state.scoreT}`;
+            if (el.pingValue) el.pingValue.textContent = `${state.ping} ms`;
+            if (el.killsValue) el.killsValue.textContent = `${state.kills}`;
+
+            const rankInfo = getFaceitRankInfo(state.elo);
+            if (el.faceitLvlText && el.faceitEloText) {
+                el.faceitLvlText.textContent = `LEVEL ${rankInfo.level}`;
+                el.faceitLvlText.style.color = rankInfo.color;
+                el.faceitEloText.textContent = `${rankInfo.elo} ELO`;
+            }
+            if (el.faceitLvlCircleNum) {
+                el.faceitLvlCircleNum.textContent = `${rankInfo.level}`;
+                el.faceitLvlCircleNum.style.color = rankInfo.color;
+            }
+            if (el.faceitLevelArc) {
+                const circumference = 2 * Math.PI * 18;
+                const levelFillRatio = Math.max(0.18, Math.min(1, rankInfo.level / 10));
+                const dashOffset = circumference * (1 - levelFillRatio);
+                el.faceitLevelArc.setAttribute('stroke', rankInfo.color);
+                el.faceitLevelArc.setAttribute('stroke-dasharray', circumference.toFixed(1));
+                el.faceitLevelArc.setAttribute('stroke-dashoffset', dashOffset.toFixed(1));
+            }
+
+            const aliveFriends = state.friends.filter(f => f.alive).length;
+            const playerAlive = state.hp > 0 ? 1 : 0;
+            if (el.friendsAliveCount) el.friendsAliveCount.textContent = `${aliveFriends + playerAlive}`;
+
+            const totalEnemiesLeft = state.enemies.length + state.enemiesToSpawnInRound;
+            if (el.enemiesLeftValue) el.enemiesLeftValue.textContent = `${totalEnemiesLeft}`;
+
+            if (el.bombHudBadge && el.bombTimerText) {
+                if (state.bombPlanted) {
+                    el.bombHudBadge.classList.remove('hidden');
+                    el.bombTimerText.textContent = `${Math.max(0, state.bombTimer).toFixed(1)}s`;
+                } else {
+                    el.bombHudBadge.classList.add('hidden');
+                }
+            }
+
+            if (el.pingValue) {
+                if (state.highPingActive || state.ping >= 500) {
+                    el.pingValue.className = 'mono-font text-xs sm:text-sm font-black text-red-500 ping-glitch';
+                } else if (state.ping > 120) {
+                    el.pingValue.className = 'mono-font text-xs sm:text-sm font-extrabold text-amber-400';
+                } else {
+                    el.pingValue.className = 'mono-font text-xs sm:text-sm font-extrabold text-emerald-400';
+                }
+            }
+
+            const slots = [
+                { node: el.slot1, id: 1 },
+                { node: el.slot2, id: 2 },
+                { node: el.slot3, id: 3 },
+                { node: el.slot4, id: 4 },
+                { node: el.slot5, id: 5 }
+            ];
+            for (const s of slots) {
+                if (!s.node) continue;
+                const owned = Boolean(state.ownedWeapons[s.id]);
+                const active = state.weaponId === s.id;
+                let cls;
+                if (!owned) {
+                    cls = 'px-2 py-1.5 rounded-xl border border-white/5 bg-black/35 text-white/30 opacity-60 flex flex-col justify-between transition';
+                } else if (active) {
+                    cls = 'px-2 py-1.5 rounded-xl border-2 border-amber-400 bg-amber-400/20 text-amber-200 shadow-lg scale-[1.03] flex flex-col justify-between transition';
+                } else if (s.id === 5) {
+                    cls = 'px-2 py-1.5 rounded-xl border border-rose-400/45 bg-rose-950/55 text-rose-200 hover:bg-rose-900/50 flex flex-col justify-between transition';
+                } else {
+                    cls = 'px-2 py-1.5 rounded-xl border border-white/15 bg-black/65 text-white/85 hover:border-white/30 flex flex-col justify-between transition';
+                }
+                if (s.node.className !== cls) {
+                    s.node.className = cls;
+                }
+            }
+
+            const w = state.weaponId === 1 ? rifle : WEAPONS[state.weaponId];
+            const a = state.ammo[state.weaponId];
+            if (w && a && el.weaponName && el.ammoClip && el.ammoReserve) {
+                el.weaponName.textContent = w.skin;
+                if (el.reloadStatus) {
+                    if (state.reloading) {
+                        el.reloadStatus.classList.remove('hidden');
+                    } else {
+                        el.reloadStatus.classList.add('hidden');
+                    }
+                }
+
+                if (w.id === 3 || w.id === 5) {
+                    el.ammoClip.textContent = w.id === 5 ? (state.bombPlanted ? "C4" : "READY") : "∞";
+                    el.ammoReserve.textContent = "";
+                } else {
+                    el.ammoClip.textContent = `${a.clip}`;
+                    el.ammoReserve.textContent = ` / ${a.reserve}`;
+                }
+            }
+        }
+
+        function switchWeapon(newId) {
+            if (!state.running || state.gameOver || state.buyMenuOpen) return;
+            if (!state.ownedWeapons[newId]) {
+                sfx.playDryFire();
+                const rifle = getPrimaryRifle();
+                addFloatingText(width * 0.5, height * 0.72, `Купи ${newId === 1 ? rifle.name : 'AWP'} в магазине [B]!`, "#fca5a5", 0.95);
+                return;
+            }
+            if (state.weaponId === newId) return;
+            state.weaponId = newId;
+            state.reloading = false;
+            state.scoped = false;
+            state.inspecting = false;
+            el.inspectBanner.classList.add('hidden');
+            sfx.playReload();
+            updateHUD();
+        }
+
+        function startReload() {
+            if (!state.running || state.gameOver || state.reloading || state.buyMenuOpen || state.roundTransition) return;
+            if (state.weaponId === 3 || state.weaponId === 5) return;
+            const w = state.weaponId === 1 ? getPrimaryRifle() : WEAPONS[state.weaponId];
+            const a = state.ammo[state.weaponId];
+            if (a.clip >= w.clipSize || a.reserve <= 0) return;
+
+            state.reloading = true;
+            state.reloadStart = performance.now();
+            state.scoped = false;
+            state.inspecting = false;
+            el.inspectBanner.classList.add('hidden');
+            sfx.playReload();
+            updateHUD();
+        }
+
+        function inspectWeapon() {
+            if (!state.running || state.gameOver || state.buyMenuOpen) return;
+            state.inspecting = !state.inspecting;
+            state.inspectStart = performance.now();
+            if (state.inspecting) {
+                const w = state.weaponId === 1 ? getPrimaryRifle() : WEAPONS[state.weaponId];
+                el.inspectSkinTitle.textContent = w.skin;
+                el.inspectSkinWear.textContent = `${w.wear} • «Зацените скинчик!»`;
+                el.inspectBanner.classList.remove('hidden');
+                sfx.playKnifeSlash();
+            } else {
+                el.inspectBanner.classList.add('hidden');
+            }
+        }
+
+        function toggleScope() {
+            if (state.weaponId !== 2 || state.reloading || state.buyMenuOpen) return;
+            state.scoped = !state.scoped;
+            state.inspecting = false;
+            el.inspectBanner.classList.add('hidden');
+        }
+
+        function plantBombC4() {
+            if (state.bombPlanted) {
+                addFloatingText(width * 0.5, height * 0.65, "C4 УЖЕ ТИКАЕТ!", "#fb7185", 1.1);
+                return;
+            }
+            state.bombPlanted = true;
+            state.bombTimer = 8.0;
+            state.bombBeepAccum = 0;
+            sfx.playReload();
+            pushChat("ТЫ", "СТАВЛЮ БОМБУ НА ПЛЕНТЕ! ПРИКРЫВАЙТЕ!", "text-rose-400");
+            addFloatingText(width * 0.5, height * 0.58, "💣 БОМБА C4 УСТАНОВЛЕНА! (8с)", "#f87171", 1.25);
+            switchWeapon(3);
+            updateHUD();
+        }
+
+        function spawnFriendsForRound() {
+            state.friends = FRIEND_PROFILES.map((prof, idx) => ({
+                name: prof.name,
+                phrase: prof.phrase,
+                killPhrase: prof.killPhrase,
+                x: width * (idx === 0 ? 0.24 : 0.76),
+                y: height * 0.66,
+                targetX: width * (idx === 0 ? 0.28 : 0.72),
+                targetY: height * 0.54,
+                hp: 100,
+                alive: true,
+                shootTimer: 1.2 + idx * 0.6,
+                moveTimer: 0.8 + idx * 0.5,
+                color: idx === 0 ? "#38bdf8" : "#34d399"
+            }));
+        }
+
+        function spawnEnemy() {
+            if (state.enemiesToSpawnInRound <= 0) return;
+            state.enemiesToSpawnInRound--;
+
+            const arch = ENEMY_ARCHETYPES[Math.floor(Math.random() * ENEMY_ARCHETYPES.length)];
+            const name = arch.names[Math.floor(Math.random() * arch.names.length)];
+            const slotIndex = 2 - state.enemiesToSpawnInRound;
+            const lanePositions = [0.22, 0.50, 0.78];
+            const laneFactor = lanePositions[slotIndex] ?? (0.18 + Math.random() * 0.64);
+            const spawnX = width * laneFactor;
+            const spawnY = height * (0.40 + Math.random() * 0.08);
+            const rankInfo = getFaceitRankInfo(state.elo);
+            const faceitTier = Math.max(1, Math.min(10, rankInfo.level));
+            // Золотая середина сложности ботов: ощутимый отпор без перебора
+            const faceitScale = 1.0 + (faceitTier - 1) * 0.14;
+            const highRankPush = faceitTier >= 6 ? 1 + (faceitTier - 5) * 0.08 : 1.0;
+            const roundScale = 1 + (state.round - 1) * 0.08;
+            const totalScale = faceitScale * highRankPush * roundScale;
+            const isBotTeammate = arch.type === "silver_p90" || arch.type === "smurf_crouch";
+
+            state.enemies.push({
+                id: Math.random().toString(36).slice(2, 9),
+                type: arch.type,
+                label: arch.label,
+                isBot: isBotTeammate,
+                name: isBotTeammate ? `BOT ${name.replace(/^xX_|_Xx$/g, '').slice(0, 10)}` : name,
+                hp: Math.round(arch.hp * totalScale),
+                maxHp: Math.round(arch.hp * totalScale),
+                x: spawnX,
+                y: spawnY,
+                targetX: width * Math.max(0.14, Math.min(0.86, laneFactor + (Math.random() - 0.5) * 0.22)),
+                targetY: height * (0.42 + Math.random() * 0.24),
+                scale: 0.64,
+                speed: arch.speed * 0.85 * (1 + (faceitTier - 1) * 0.10) * highRankPush,
+                shootInterval: Math.max(540, (arch.shootInterval * 1.12 - (state.round - 1) * 50) / (1 + (faceitTier - 1) * 0.10)),
+                lastShoot: performance.now() + Math.max(360, 780 - faceitTier * 40),
+                damage: Math.max(8, Math.round(arch.damage * 0.85 * totalScale)),
+                hitChance: Math.min(0.74, (arch.type === "spinbot_hacker" ? 0.39 : (arch.type === "awp_camper" ? 0.34 : 0.29)) + (faceitTier - 1) * 0.042),
+                headshotChance: Math.min(0.24, 0.07 + (faceitTier - 1) * 0.017),
+                reward: arch.reward + (faceitTier - 1) * 40,
+                bodyColor: arch.bodyColor,
+                headColor: arch.headColor,
+                phrase: arch.phrase,
+                spinAngle: 0,
+                hitFlash: 0,
+                moveChangeTimer: Math.max(0.55, (1.2 + Math.random() * 0.85) / (1 + (faceitTier - 1) * 0.08)),
+                crouching: arch.type === "smurf_crouch"
+            });
+            updateHUD();
+        }
+
+        function startRound(roundNumber) {
+            const rifle = getPrimaryRifle();
+            state.round = roundNumber;
+            state.roundTransition = false;
+            state.roundTransitionTimer = 0;
+            state.enemiesToSpawnInRound = 3;
+            state.spawnTimer = 0.35;
+            state.enemies = [];
+            state.tracers = [];
+            state.casings = [];
+            state.bombPlanted = false;
+            state.bombTimer = 0;
+            state.bombBeepAccum = 0;
+            state.reloading = false;
+            state.scoped = false;
+            state.hp = 100;
+            state.ammo[1] = { clip: rifle.clipSize, reserve: rifle.reserveMax };
+            state.ammo[2] = { clip: 5, reserve: 30 };
+            state.ammo[4] = { clip: 12, reserve: 48 };
+
+            el.roundBanner.classList.add('hidden');
+            spawnFriendsForRound();
+            spawnEnemy();
+            updateHUD();
+            pushChat("СИСТЕМА", `Раунд ${roundNumber}/${TOTAL_ROUNDS} (3 на 3)! Закуп на [B].`, "text-amber-300");
+        }
+
+        function getFaceitRankInfo(elo) {
+            const clampedElo = Math.max(100, Math.min(3500, Math.round(elo)));
+            const tiers = [
+                { level: 1, min: 100, color: "#22c55e", title: "Level 1 • 100 - 500" },
+                { level: 2, min: 501, color: "#22c55e", title: "Level 2 • 501 - 750" },
+                { level: 3, min: 751, color: "#22c55e", title: "Level 3 • 751 - 900" },
+                { level: 4, min: 901, color: "#eab308", title: "Level 4 • 901 - 1050" },
+                { level: 5, min: 1051, color: "#eab308", title: "Level 5 • 1051 - 1200" },
+                { level: 6, min: 1201, color: "#eab308", title: "Level 6 • 1201 - 1350" },
+                { level: 7, min: 1351, color: "#eab308", title: "Level 7 • 1351 - 1530" },
+                { level: 8, min: 1531, color: "#f97316", title: "Level 8 • 1531 - 1750" },
+                { level: 9, min: 1751, color: "#f97316", title: "Level 9 • 1751 - 2000" },
+                { level: 10, min: 2001, color: "#ef4444", title: "Level 10 • 2001 +" }
+            ];
+            let current = tiers[0];
+            for (const t of tiers) {
+                if (clampedElo >= t.min) {
+                    current = t;
+                }
+            }
+            return { ...current, elo: clampedElo };
+        }
+
+        function adjustFaceitElo(delta, reasonLabel = "") {
+            const beforeRank = getFaceitRankInfo(state.elo);
+            state.elo = Math.max(100, Math.min(3500, Math.round(state.elo + delta)));
+            const afterRank = getFaceitRankInfo(state.elo);
+
+            const sign = delta >= 0 ? `+${delta}` : `${delta}`;
+            addFloatingText(
+                width * 0.5,
+                height * 0.34,
+                `${sign} ELO${reasonLabel ? ` (${reasonLabel})` : ""}`,
+                delta >= 0 ? "#4ade80" : "#f87171",
+                1.1
+            );
+
+            if (afterRank.level > beforeRank.level) {
+                pushChat("FACEIT", `АПНУЛ ${afterRank.title}! (${state.elo} ELO)`, "text-emerald-400");
+            } else if (afterRank.level < beforeRank.level) {
+                pushChat("FACEIT", `СЛЕТЕЛ НА ${afterRank.title}... (${state.elo} ELO)`, "text-rose-400");
+            }
+            saveCurrentAccountProgress();
+        }
+
+        function finishRound(winnerSide, reasonText) {
+            if (state.roundTransition || state.gameOver) return;
+            state.roundTransition = true;
+            state.roundTransitionTimer = 2.4;
+            state.mouseDown = false;
+            state.scoped = false;
+            state.bombPlanted = false;
+
+            if (winnerSide === "CT") {
+                state.scoreCT++;
+            } else {
+                state.scoreT++;
+            }
+
+            const playerWonRound = winnerSide === state.playerSide;
+            const roundReward = playerWonRound ? 3250 : 1900;
+            state.money += roundReward;
+            adjustFaceitElo(playerWonRound ? 45 : -12, playerWonRound ? "Раунд" : "Луз");
+
+            el.roundBannerTitle.textContent = playerWonRound
+                ? `ПОБЕДА В РАУНДЕ ${state.round}!`
+                : `ПОРАЖЕНИЕ В РАУНДЕ ${state.round}`;
+            el.roundBannerTitle.className = `text-lg sm:text-2xl font-black ${playerWonRound ? 'text-emerald-300' : 'text-rose-400'}`;
+            el.roundBannerSub.textContent = `${reasonText} • Награда: +$${roundReward}`;
+            el.roundBanner.classList.remove('hidden');
+
+            pushChat(
+                playerWonRound ? "САНЁК_БРАТ" : "Димон_Флешка",
+                playerWonRound ? `КРАСИВО ЗАБРАЛИ РАУНД! +$${roundReward} на закуп!` : `Не тильтуем, +$${roundReward} есть, на [B] закупаем!`,
+                "text-sky-300"
+            );
+            updateHUD();
+        }
+
+        function checkHitOnEnemies(aimX, aimY, weapon, isHeadshotPossible) {
+            let hitAny = false;
+            for (let i = state.enemies.length - 1; i >= 0; i--) {
+                const e = state.enemies[i];
+                const bodyW = 54 * e.scale;
+                const bodyH = 92 * e.scale;
+                const headR = 17 * e.scale;
+                const headCenterY = e.y - bodyH * 0.78 + (e.crouching ? 10 * e.scale : 0);
+                const headCenterX = e.x;
+
+                const distHead = Math.hypot(aimX - headCenterX, aimY - headCenterY);
+                const hitHead = isHeadshotPossible && distHead <= headR * 1.32;
+
+                const bodyLeft = e.x - bodyW * 0.65;
+                const bodyRight = e.x + bodyW * 0.65;
+                const bodyTop = e.y - bodyH * 0.65;
+                const bodyBottom = e.y + bodyH * 0.35;
+                const hitBody = aimX >= bodyLeft && aimX <= bodyRight && aimY >= bodyTop && aimY <= bodyBottom;
+
+                if (hitHead || hitBody) {
+                    hitAny = true;
+                    e.hitFlash = 1.0;
+
+                    let dmg = weapon.damage;
+                    if (hitHead) {
+                        dmg = Math.round(weapon.damage * weapon.headshotMult);
+                    }
+                    if (weapon.id === 2 && !hitHead) {
+                        dmg = Math.max(dmg, 115);
+                    }
+
+                    e.hp -= dmg;
+
+                    if (e.hp <= 0) {
+                        state.kills++;
+                        state.streak++;
+                        const killBonus = hitHead ? e.reward + 150 : e.reward;
+                        state.money += killBonus;
+                        state.score += hitHead ? 250 : 120;
+
+                        if (hitHead) {
+                            state.headshots++;
+                            sfx.playHeadshotBassBoost();
+                            adjustFaceitElo(16, "HS");
+                            state.screenShake = Math.max(state.screenShake, 14);
+                            addFloatingText(e.x, headCenterY - 16, `💀 ХЭДШОТ! +$${killBonus}`, "#ff4d6d", 1.35);
+                        } else {
+                            adjustFaceitElo(10, "Фраг");
+                            addFloatingText(e.x, e.y - 45, `ФРАГ! +$${killBonus}`, "#fde047", 1.1);
+                        }
+
+                        pushKillfeed("ТЫ", e.name, weapon.name, hitHead);
+                        state.enemies.splice(i, 1);
+
+                        if (state.kills % 3 === 0) {
+                            const memeLines = [
+                                "«ГДЕ ХИТБОКСЫ?! У МЕНЯ ЛАГАЕТ!»",
+                                "«БРАТАН ЭТО ВАК БАН ЗА ТАКОЕ»",
+                                "«ОН ЧТО С КРУТИЛКОЙ ЗАШЁЛ?!»"
+                            ];
+                            pushChat(e.name, memeLines[state.kills % memeLines.length], "text-rose-400");
+                        }
+                    } else {
+                        addFloatingText(aimX, aimY - 12, `-${dmg}`, hitHead ? "#fb7185" : "#ffffff", 0.95);
+                    }
+
+                    if (weapon.id !== 1) {
+                        break;
+                    }
+                }
+            }
+            return hitAny;
+        }
+
+        function fireWeapon() {
+            if (!state.running || state.gameOver || state.reloading || state.buyMenuOpen || state.roundTransition) return;
+            const now = performance.now();
+            const w = state.weaponId === 1 ? getPrimaryRifle() : WEAPONS[state.weaponId];
+            const a = state.ammo[state.weaponId];
+            if (!w || !a) return;
+
+            if (now - state.lastShotTime < w.fireRate) return;
+
+            if (w.id === 5) {
+                state.lastShotTime = now;
+                plantBombC4();
+                return;
+            }
+
+            if (w.id === 1 || w.id === 2 || w.id === 4) {
+                if (a.clip <= 0) {
+                    sfx.playDryFire();
+                    state.lastShotTime = now + 180;
+                    if (a.reserve > 0) {
+                        startReload();
+                    } else {
+                        addFloatingText(width * 0.5, height * 0.72, "НЕТ ПАТРОНОВ! ЖМИ [B] ЗАКУП", "#f87171", 1.0);
+                    }
+                    return;
+                }
+                a.clip--;
+            }
+
+            state.lastShotTime = now;
+            state.inspecting = false;
+            el.inspectBanner.classList.add('hidden');
+
+            const spread = w.id === 1
+                ? (state.playerSide === "CT" ? 8 : 14)
+                : (w.id === 4 ? 8 : (state.scoped ? 1 : 22));
+            const aimX = state.mouseX + (Math.random() - 0.5) * spread;
+            const aimY = state.mouseY + (Math.random() - 0.5) * spread;
+            state.recoilOffsetY = Math.min(48, state.recoilOffsetY + w.recoilKick);
+
+            if (w.id === 1) {
+                if (state.playerSide === "CT") {
+                    sfx.playSilencedShot();
+                } else {
+                    sfx.playAKShot();
+                }
+                state.muzzleFlash = state.playerSide === "CT" ? 0.35 : 1.0;
+                state.screenShake = Math.max(state.screenShake, state.playerSide === "CT" ? 4 : 7);
+                state.casings.push({
+                    x: width * 0.72,
+                    y: height * 0.76,
+                    vx: 140 + Math.random() * 90,
+                    vy: -220 - Math.random() * 90,
+                    rot: Math.random() * 6,
+                    life: 0.7
+                });
+            } else if (w.id === 2) {
+                sfx.playAWPShot();
+                state.muzzleFlash = 1.25;
+                state.screenShake = Math.max(state.screenShake, 12);
+                state.scoped = false;
+            } else if (w.id === 4) {
+                sfx.playPistolShot();
+                state.muzzleFlash = 0.55;
+                state.screenShake = Math.max(state.screenShake, 4);
+            } else if (w.id === 3) {
+                sfx.playKnifeSlash();
+                state.knifeSwing = 1.0;
+                state.screenShake = Math.max(state.screenShake, 3);
+            }
+
+            state.tracers.push({
+                x1: width * 0.66,
+                y1: height * 0.78,
+                x2: aimX,
+                y2: aimY,
+                color: w.id === 2 ? "#fde047" : (w.id === 3 ? "#f472b6" : "#fb923c"),
+                alpha: 0.85,
+                life: 0.14
+            });
+
+            checkHitOnEnemies(aimX, aimY, w, w.id !== 3);
+
+            if ((w.id === 1 || w.id === 2 || w.id === 4) && a.clip === 0 && a.reserve > 0) {
+                startReload();
+            }
+
+            updateHUD();
+        }
+
+        function buyItem(itemKey) {
+            const rifle = getPrimaryRifle();
+            if (itemKey === 'ak') {
+                if (state.ownedWeapons[1]) {
+                    switchWeapon(1);
+                    showShopFeedback(`Взял ${rifle.skin} в руки!`, true);
+                    return;
+                }
+                if (state.money < rifle.price) {
+                    sfx.playDryFire();
+                    showShopFeedback(`Нужно $${rifle.price} на ${rifle.name}!`, false);
+                    return;
+                }
+                state.money -= rifle.price;
+                state.ownedWeapons[1] = true;
+                state.ammo[1] = { clip: rifle.clipSize, reserve: rifle.reserveMax };
+                sfx.playReload();
+                switchWeapon(1);
+                showShopFeedback(`Куплен ${rifle.skin}!`, true);
+            } else if (itemKey === 'awp') {
+                if (state.ownedWeapons[2]) {
+                    switchWeapon(2);
+                    showShopFeedback('Взял AWP | История о драконе в руки!', true);
+                    return;
+                }
+                if (state.money < WEAPONS[2].price) {
+                    sfx.playDryFire();
+                    showShopFeedback('Нужно $4750 на AWP!', false);
+                    return;
+                }
+                state.money -= WEAPONS[2].price;
+                state.ownedWeapons[2] = true;
+                state.ammo[2] = { clip: 5, reserve: 30 };
+                sfx.playReload();
+                switchWeapon(2);
+                showShopFeedback('Куплена AWP! Ваншотай мид!', true);
+            } else if (itemKey === 'armor') {
+                if (state.armor >= 100) {
+                    sfx.playDryFire();
+                    showShopFeedback('Броня уже 100!', false);
+                    return;
+                }
+                if (state.money < 1000) {
+                    sfx.playDryFire();
+                    showShopFeedback('Нужно $1000 на бронежилет + шлем!', false);
+                    return;
+                }
+                state.money -= 1000;
+                state.armor = 100;
+                sfx.playReload();
+                showShopFeedback('Броня восстановлена до 100!', true);
+            } else if (itemKey === 'supply') {
+                if (state.money < 650) {
+                    sfx.playDryFire();
+                    showShopFeedback('Нужно $650 на патроны и пельмени!', false);
+                    return;
+                }
+                state.money -= 650;
+                state.ammo[1] = { clip: rifle.clipSize, reserve: rifle.reserveMax };
+                state.ammo[2] = { clip: 5, reserve: 30 };
+                state.ammo[4] = { clip: 12, reserve: 48 };
+                state.hp = Math.min(100, state.hp + 40);
+                sfx.playReload();
+                showShopFeedback('Патроны пополнены +40 HP!', true);
+            }
+            updateHUD();
+        }
+
+        function triggerSelfFlash() {
+            state.flashAlpha = 1.0;
+            el.flashOverlay.style.opacity = '0.96';
+            sfx.playFlashbangRing();
+            pushChat("Димон_Флешка", "ОЙ... КАЖЕТСЯ Я ФЛЕШКУ ПОД СЕБЯ КИНУЛ...", "text-sky-300");
+            addFloatingText(width * 0.5, height * 0.42, "💥 СВОЯ ФЛЕШКА! БЕЛЫЙ ЭКРАН!", "#f8fafc", 1.25);
+        }
+
+        function triggerGameOver(reasonTitle, reasonSub, wonMatch = false) {
+            state.running = false;
+            state.gameOver = true;
+            state.mouseDown = false;
+            state.scoped = false;
+            state.buyMenuOpen = false;
+            el.buyMenuModal.classList.add('hidden');
+            el.roundBanner.classList.add('hidden');
+            el.pingWarningOverlay.classList.add('hidden');
+            el.flashOverlay.style.opacity = '0';
+            document.body.classList.add('menu-active');
+
+            el.endBadge.className = wonMatch
+                ? 'inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase mb-3'
+                : 'inline-flex items-center gap-2 bg-rose-500/20 border border-rose-400/40 text-rose-300 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase mb-3';
+            el.endBadge.innerHTML = wonMatch ? '<span>🏆</span><span>ПОБЕДА В МАТЧЕ</span>' : '<span>💀</span><span>МАТЧ ЗАВЕРШЁН</span>';
+            el.endTitle.textContent = reasonTitle;
+            el.endSubtitle.textContent = reasonSub;
+            el.finalScoreMatch.textContent = `${state.scoreCT} : ${state.scoreT}`;
+            el.finalKills.textContent = `${state.kills}`;
+            if (el.finalHeadshots) el.finalHeadshots.textContent = `${state.headshots}`;
+            const finalRank = getFaceitRankInfo(state.elo);
+            if (el.finalFaceitRank) {
+                el.finalFaceitRank.textContent = `LVL ${finalRank.level} • ${finalRank.elo}`;
+                el.finalFaceitRank.style.color = finalRank.color;
+            }
+
+            el.hud.classList.add('hidden');
+            el.gameOverScreen.classList.remove('hidden');
+            saveCurrentAccountProgress();
+        }
+
+        function update(dt, now) {
+            if (!state.running || state.gameOver) return;
+
+            if (state.buyMenuOpen) {
+                updateHUD();
+                return;
+            }
+
+            if (state.roundTransition) {
+                state.roundTransitionTimer -= dt;
+                if (state.roundTransitionTimer <= 0) {
+                    if (state.round >= TOTAL_ROUNDS) {
+                        const playerWonMatch = state.playerSide === "CT"
+                            ? state.scoreCT >= state.scoreT
+                            : state.scoreT >= state.scoreCT;
+                        triggerGameOver(
+                            playerWonMatch ? "ПОБЕДА В ММ!" : "ПОРАЖЕНИЕ В ММ!",
+                            playerWonMatch
+                                ? "«Красава, апнули звание за 5 раундов!»"
+                                : "«Тиммейты не затащили, идём ещё одну!»",
+                            playerWonMatch
+                        );
+                    } else {
+                        startRound(state.round + 1);
+                    }
+                }
+                return;
+            }
+
+            if (state.bombPlanted) {
+                state.bombTimer -= dt;
+                state.bombBeepAccum += dt;
+                const beepInterval = state.bombTimer < 2.5 ? 0.22 : 0.55;
+                if (state.bombBeepAccum >= beepInterval) {
+                    state.bombBeepAccum = 0;
+                    sfx.playBombBeep();
+                }
+                if (state.bombTimer <= 0) {
+                    state.bombPlanted = false;
+                    sfx.playBombExplosion();
+                    state.screenShake = Math.max(state.screenShake, 18);
+                    addFloatingText(width * 0.5, height * 0.45, "💥 C4 ВЗОРВАЛАСЬ! ПОБЕДА T!", "#fb7185", 1.4);
+                    finishRound("T", "Бомба C4 сдетонировала");
+                    return;
+                }
+            }
+
+            if (state.reloading) {
+                const w = state.weaponId === 1 ? getPrimaryRifle() : WEAPONS[state.weaponId];
+                const elapsed = now - state.reloadStart;
+                const pct = Math.min(100, (elapsed / w.reloadTime) * 100);
+                el.reloadStatus.textContent = `ПЕРЕЗАРЯДКА ${Math.floor(pct)}%`;
+                if (elapsed >= w.reloadTime) {
+                    const a = state.ammo[state.weaponId];
+                    const needed = w.clipSize - a.clip;
+                    const loadAmt = Math.min(needed, a.reserve);
+                    a.clip += loadAmt;
+                    a.reserve -= loadAmt;
+                    state.reloading = false;
+                    el.reloadStatus.classList.add('hidden');
+                    updateHUD();
+                }
+            }
+
+            const w = state.weaponId === 1 ? getPrimaryRifle() : WEAPONS[state.weaponId];
+            if (state.mouseDown && w && w.auto && !state.reloading) {
+                fireWeapon();
+            }
+
+            state.recoilOffsetY = Math.max(0, state.recoilOffsetY - 68 * dt);
+            state.muzzleFlash = Math.max(0, state.muzzleFlash - 6.0 * dt);
+            state.knifeSwing = Math.max(0, state.knifeSwing - 3.8 * dt);
+            state.screenShake = Math.max(0, state.screenShake - 24 * dt);
+
+            if (state.flashAlpha > 0) {
+                state.flashAlpha = Math.max(0, state.flashAlpha - 0.52 * dt);
+                el.flashOverlay.style.opacity = `${state.flashAlpha * 0.96}`;
+            }
+
+            state.nextHighPingAt -= dt;
+            if (!state.highPingActive && state.nextHighPingAt <= 0) {
+                state.highPingActive = true;
+                state.highPingTimer = 2.0;
+                state.ping = 999;
+                el.pingWarningOverlay.classList.remove('hidden');
+                pushChat("ТЫ", "ПАЦАНЫ ПИНГ 999 Я НЕ ДВИГАЮСЬ!!", "text-red-400");
+            } else if (state.highPingActive) {
+                state.highPingTimer -= dt;
+                state.ping = 999;
+                if (state.highPingTimer <= 0) {
+                    state.highPingActive = false;
+                    state.nextHighPingAt = 16 + Math.random() * 8;
+                    state.ping = 26;
+                    el.pingWarningOverlay.classList.add('hidden');
+                    pushChat("ТЫ", "О, отпустило, 26 пинг!", "text-emerald-300");
+                }
+            } else if (Math.random() < 0.05) {
+                state.ping = Math.floor(18 + Math.random() * 30);
+            }
+
+            state.nextSelfFlashAt -= dt;
+            if (state.nextSelfFlashAt <= 0) {
+                state.nextSelfFlashAt = 20 + Math.random() * 10;
+                triggerSelfFlash();
+            }
+
+            // Тиммейты-друзья
+            for (const f of state.friends) {
+                if (!f.alive) continue;
+                f.moveTimer -= dt;
+                if (f.moveTimer <= 0) {
+                    f.moveTimer = 1.8 + Math.random() * 1.6;
+                    f.targetX = width * (0.18 + Math.random() * 0.64);
+                    f.targetY = height * (0.50 + Math.random() * 0.18);
+                }
+                f.x += (f.targetX - f.x) * Math.min(1, dt * 1.25);
+                f.y += (f.targetY - f.y) * Math.min(1, dt * 1.25);
+
+                f.shootTimer -= dt;
+                if (f.shootTimer <= 0 && state.enemies.length > 0) {
+                    f.shootTimer = 2.1 + Math.random() * 1.5;
+                    const targetIdx = Math.floor(Math.random() * state.enemies.length);
+                    const target = state.enemies[targetIdx];
+                    state.tracers.push({
+                        x1: f.x,
+                        y1: f.y - 25,
+                        x2: target.x,
+                        y2: target.y - 20,
+                        color: "#38bdf8",
+                        alpha: 0.7,
+                        life: 0.14
+                    });
+                    target.hp -= 24;
+                    if (target.hp <= 0) {
+                        pushKillfeed(f.name, target.name, "M4A4", false);
+                        pushChat(f.name, f.killPhrase, "text-sky-300");
+                        state.enemies.splice(targetIdx, 1);
+                    }
+                }
+            }
+
+            // Спавн врагов
+            state.spawnTimer -= dt;
+            if (state.enemiesToSpawnInRound > 0 && state.spawnTimer <= 0) {
+                state.spawnTimer = 1.4;
+                spawnEnemy();
+            }
+
+            // Обновление врагов
+            for (let i = state.enemies.length - 1; i >= 0; i--) {
+                const e = state.enemies[i];
+                e.hitFlash = Math.max(0, e.hitFlash - 4.0 * dt);
+
+                if (e.type === "spinbot_hacker") {
+                    e.spinAngle += 7.5 * dt;
+                }
+
+                e.moveChangeTimer -= dt;
+                if (e.moveChangeTimer <= 0) {
+                    e.moveChangeTimer = 0.75 + Math.random() * 0.85;
+                    e.targetX = width * (0.12 + Math.random() * 0.76);
+                    e.targetY = height * (0.39 + Math.random() * 0.27);
+                    if (e.type === "smurf_crouch" || e.type === "silver_p90") {
+                        e.crouching = Math.random() < 0.45;
+                    }
+                }
+
+                const dx = e.targetX - e.x;
+                const dy = e.targetY - e.y;
+                const dist = Math.hypot(dx, dy) || 1;
+                const moveStep = e.speed * 98 * dt;
+                if (dist > 6) {
+                    e.x += (dx / dist) * Math.min(dist, moveStep);
+                    e.y += (dy / dist) * Math.min(dist, moveStep);
+                }
+
+                const normY = Math.max(0, Math.min(1, (e.y - height * 0.36) / (height * 0.34)));
+                e.scale = 0.60 + normY * 0.45;
+
+                if (now - e.lastShoot >= e.shootInterval) {
+                    e.lastShoot = now;
+                    const hitChance = e.hitChance ?? 0.42;
+                    const missX = width * (0.15 + Math.random() * 0.7);
+                    const missY = height * (0.25 + Math.random() * 0.55);
+
+                    state.tracers.push({
+                        x1: e.x,
+                        y1: e.y - 24 * e.scale,
+                        x2: Math.random() < hitChance ? width * 0.5 : missX,
+                        y2: Math.random() < hitChance ? height * 0.65 : missY,
+                        color: e.type === "awp_camper" ? "#f43f5e" : "#facc15",
+                        alpha: 0.85,
+                        life: 0.16
+                    });
+
+                    if (Math.random() < hitChance) {
+                        const botHeadshot = Math.random() < (e.headshotChance ?? 0.16);
+                        let incoming = botHeadshot ? Math.round(e.damage * 1.55) : e.damage;
+                        if (state.armor > 0) {
+                            const absorbed = Math.min(state.armor, Math.ceil(incoming * 0.4));
+                            state.armor -= absorbed;
+                            incoming -= absorbed;
+                        }
+                        state.hp = Math.max(0, state.hp - incoming);
+                        state.screenShake = Math.max(state.screenShake, botHeadshot ? 13 : 9);
+                        addFloatingText(
+                            width * 0.5 + (Math.random() - 0.5) * 90,
+                            height * 0.62,
+                            botHeadshot ? `💀 HS -${incoming} HP` : `-${incoming} HP`,
+                            botHeadshot ? "#fb7185" : "#f87171",
+                            botHeadshot ? 1.2 : 1.05
+                        );
+
+                        if (state.hp <= 0) {
+                            pushKillfeed(e.name, "ТЫ", e.type === "awp_camper" ? "AWP" : "AK/P90", botHeadshot);
+                            const aliveTeammates = state.friends.filter(f => f.alive);
+                            const enemySide = state.playerSide === "CT" ? "T" : "CT";
+
+                            if (aliveTeammates.length > 0 && Math.random() < 0.5) {
+                                const clutchMate = aliveTeammates[Math.floor(Math.random() * aliveTeammates.length)];
+                                for (const remEnemy of state.enemies) {
+                                    pushKillfeed(clutchMate.name, remEnemy.name, "M4A4", Math.random() < 0.45);
+                                }
+                                state.enemies = [];
+                                state.enemiesToSpawnInRound = 0;
+                                pushChat(clutchMate.name, "НЕ ССЫ БРАТАН, Я ЗАТАЩИЛ КЛАТЧ!!", "text-emerald-300");
+                                addFloatingText(width * 0.5, height * 0.48, `🏆 ${clutchMate.name} ЗАТАЩИЛ КЛАТЧ 50/50!`, "#4ade80", 1.25);
+                                finishRound(state.playerSide, `Союзник ${clutchMate.name} затащил клатч!`);
+                            } else {
+                                if (aliveTeammates.length > 0) {
+                                    const failMate = aliveTeammates[0];
+                                    pushKillfeed(e.name, failMate.name, "AK/P90", false);
+                                    pushChat(failMate.name, "Эх, не вытянул клатч... Почти забрал!", "text-amber-300");
+                                }
+                                finishRound(
+                                    enemySide,
+                                    botHeadshot
+                                        ? `${e.name} поставил тебе хэдшот, союзники не вытянули клатч`
+                                        : `Тебя убрал ${e.name}, союзники не смогли затащить`
+                                );
+                            }
+                            return;
+                        }
+                    }
+                }
+            }
+
+            // Все враги раунда уничтожены
+            if (state.enemies.length === 0 && state.enemiesToSpawnInRound === 0 && !state.bombPlanted) {
+                finishRound(state.playerSide, "Все противники в раунде устранены!");
+                return;
+            }
+
+            for (let i = state.tracers.length - 1; i >= 0; i--) {
+                state.tracers[i].life -= dt;
+                state.tracers[i].alpha = Math.max(0, state.tracers[i].life / 0.16);
+                if (state.tracers[i].life <= 0) state.tracers.splice(i, 1);
+            }
+
+            for (let i = state.casings.length - 1; i >= 0; i--) {
+                const c = state.casings[i];
+                c.life -= dt;
+                c.x += c.vx * dt;
+                c.y += c.vy * dt;
+                c.vy += 680 * dt;
+                c.rot += 12 * dt;
+                if (c.life <= 0) state.casings.splice(i, 1);
+            }
+
+            for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+                const ft = state.floatingTexts[i];
+                ft.life -= dt;
+                ft.y += ft.vy * dt;
+                ft.alpha = Math.max(0, ft.life);
+                if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+            }
+
+            state.chatTimer -= dt;
+            if (state.chatTimer <= 0) {
+                state.chatTimer = 4.2 + Math.random() * 3.2;
+                const randomLines = [
+                    { s: "САНЁК_БРАТ", t: "Пацаны, а че у нас экономика не сходится?", c: "text-sky-300" },
+                    { s: "Димон_Флешка", t: "Я взял пистолет и C4, ща раздам!", c: "text-emerald-300" },
+                    { s: "Mid_Awp_Only_1337", t: "Не пикайте мид, я уже в прицеле стою", c: "text-rose-400" },
+                    { s: "S P I N B O T", t: "360 no-scope через текстуры оформлен", c: "text-fuchsia-400" },
+                    { s: "BOT_SKUCHNYI", t: "Опять дефолт, опять ждать таймер, скучно...", c: "text-slate-300" },
+                    { s: "САНЁК_БРАТ", t: "Ничего не происходит, просто ходим туда-сюда. Скучно.", c: "text-sky-300" },
+                    { s: "Димон_Флешка", t: "Скучная катка какая-то, даже пофлешить некого толком", c: "text-emerald-300" },
+                    { s: "BOT_SKUCHNYI", t: "Патроны есть, позиции те же, скучно до зевоты.", c: "text-slate-300" }
+                ];
+                const pick = randomLines[Math.floor(Math.random() * randomLines.length)];
+                pushChat(pick.s, pick.t, pick.c);
+            }
+        }
+
+        function drawDust2Background() {
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, height * 0.42);
+            skyGrad.addColorStop(0, "#1e3a8a");
+            skyGrad.addColorStop(0.55, "#38bdf8");
+            skyGrad.addColorStop(1, "#fde68a");
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, width, height * 0.42);
+
+            ctx.fillStyle = "#fef08a";
+            ctx.beginPath();
+            ctx.arc(width * 0.78, height * 0.13, Math.min(width, height) * 0.055, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#d99b52";
+            ctx.beginPath();
+            ctx.moveTo(0, height * 0.36);
+            ctx.lineTo(width * 0.18, height * 0.23);
+            ctx.lineTo(width * 0.38, height * 0.33);
+            ctx.lineTo(width * 0.62, height * 0.21);
+            ctx.lineTo(width * 0.85, height * 0.31);
+            ctx.lineTo(width, height * 0.24);
+            ctx.lineTo(width, height * 0.40);
+            ctx.lineTo(0, height * 0.40);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = "#c27d38";
+            ctx.fillRect(0, height * 0.31, width, height * 0.09);
+
+            const groundGrad = ctx.createLinearGradient(0, height * 0.36, 0, height);
+            groundGrad.addColorStop(0, "#cfa063");
+            groundGrad.addColorStop(0.45, "#e2b97f");
+            groundGrad.addColorStop(1, "#b88446");
+            ctx.fillStyle = groundGrad;
+            ctx.fillRect(0, height * 0.36, width, height * 0.64);
+
+            ctx.strokeStyle = "rgba(120, 72, 24, 0.22)";
+            ctx.lineWidth = 2;
+            const horizonY = height * 0.36;
+            for (let i = -4; i <= 4; i++) {
+                ctx.beginPath();
+                ctx.moveTo(width * 0.5 + i * 70, horizonY);
+                ctx.lineTo(width * 0.5 + i * 260, height);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = "#b4692c";
+            ctx.strokeStyle = "#5c2d0c";
+            ctx.lineWidth = 2.5;
+            const boxW = Math.max(54, width * 0.065);
+            const boxH = Math.max(42, height * 0.075);
+            ctx.fillRect(width * 0.14, height * 0.42, boxW, boxH);
+            ctx.strokeRect(width * 0.14, height * 0.42, boxW, boxH);
+
+            ctx.fillRect(width * 0.80, height * 0.44, boxW * 1.1, boxH * 1.1);
+            ctx.strokeRect(width * 0.80, height * 0.44, boxW * 1.1, boxH * 1.1);
+
+            if (state.bombPlanted) {
+                const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.02);
+                ctx.save();
+                ctx.translate(width * 0.5, height * 0.72);
+                ctx.fillStyle = "#1e293b";
+                ctx.strokeStyle = "#ef4444";
+                ctx.lineWidth = 3;
+                ctx.fillRect(-24, -12, 48, 24);
+                ctx.strokeRect(-24, -12, 48, 24);
+                ctx.fillStyle = `rgba(239, 68, 68, ${0.35 + pulse * 0.65})`;
+                ctx.beginPath();
+                ctx.arc(0, 0, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function drawFriendModel(f) {
+            if (!f.alive) return;
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.fillStyle = "rgba(0,0,0,0.25)";
+            ctx.beginPath();
+            ctx.ellipse(0, 26, 22, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = f.color;
+            ctx.strokeStyle = "#0f172a";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(-14, -14, 28, 36, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#fde68a";
+            ctx.beginPath();
+            ctx.arc(0, -24, 11, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#bbf7d0";
+            ctx.font = "800 11px Inter, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(f.name, 0, -40);
+            ctx.restore();
+        }
+
+        function drawEnemyModel(e, now) {
+            ctx.save();
+            ctx.translate(e.x, e.y);
+            ctx.scale(e.scale, e.scale);
+
+            ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
+            ctx.beginPath();
+            ctx.ellipse(0, 38, 34, 10, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            const crouchShift = e.crouching ? 12 : 0;
+            const spinScaleX = e.type === "spinbot_hacker" ? Math.cos(e.spinAngle) : 1;
+
+            ctx.save();
+            ctx.scale(Math.abs(spinScaleX) < 0.2 ? 0.2 * Math.sign(spinScaleX || 1) : spinScaleX, 1);
+
+            ctx.fillStyle = e.hitFlash > 0.2 ? "#ffffff" : e.bodyColor;
+            ctx.strokeStyle = "#111827";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(-24, -32 + crouchShift, 48, 62 - crouchShift * 0.5, 12);
+            ctx.fill();
+            ctx.stroke();
+
+            const headY = -54 + crouchShift;
+            ctx.fillStyle = e.hitFlash > 0.2 ? "#ffffff" : e.headColor;
+            ctx.beginPath();
+            ctx.arc(0, headY, 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#111827";
+            ctx.beginPath();
+            ctx.arc(-6, headY - 2, 3, 0, Math.PI * 2);
+            ctx.arc(6, headY - 2, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (e.type === "awp_camper") {
+                const rawCharge = (now - e.lastShoot) / Math.max(1, e.shootInterval);
+                const aimCharge = Math.max(0, Math.min(1, rawCharge));
+                const glintSize = Math.max(1, (4 + aimCharge * 14) * (0.8 + 0.2 * Math.sin(now * 0.02)));
+                const grad = ctx.createRadialGradient(14, headY - 2, 1, 14, headY - 2, glintSize);
+                grad.addColorStop(0, "rgba(255, 255, 255, 1)");
+                grad.addColorStop(0.4, "rgba(244, 63, 94, 0.85)");
+                grad.addColorStop(1, "rgba(244, 63, 94, 0)");
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(14, headY - 2, glintSize, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+
+            const barW = 58;
+            const hpPct = Math.max(0, e.hp / e.maxHp);
+            ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+            ctx.fillRect(-barW / 2, -88 + crouchShift, barW, 7);
+            ctx.fillStyle = hpPct > 0.45 ? "#22c55e" : "#ef4444";
+            ctx.fillRect(-barW / 2, -88 + crouchShift, barW * hpPct, 7);
+
+            ctx.font = "800 12px Inter, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#ffffff";
+            ctx.strokeStyle = "rgba(0,0,0,0.85)";
+            ctx.lineWidth = 3;
+            ctx.strokeText(e.name, 0, -95 + crouchShift);
+            ctx.fillText(e.name, 0, -95 + crouchShift);
+
+            ctx.restore();
+        }
+
+        function drawViewModel(now) {
+            if (!state.running || state.gameOver || state.scoped || state.buyMenuOpen) return;
+
+            const wId = state.weaponId;
+            const bobX = Math.cos(now * 0.006) * 6;
+            const bobY = Math.abs(Math.sin(now * 0.012)) * 6 + state.recoilOffsetY;
+
+            ctx.save();
+            ctx.translate(width * 0.72 + bobX, height * 0.78 + bobY);
+
+            if (state.inspecting) {
+                const elapsed = (now - state.inspectStart) * 0.0025;
+                ctx.rotate(Math.sin(elapsed) * 0.45 - 0.25);
+                ctx.translate(-35, -25);
+            }
+
+            if (wId === 1) {
+                if (state.playerSide === "CT") {
+                    ctx.fillStyle = "#334155";
+                    ctx.strokeStyle = "#0f172a";
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.roundRect(-85, -18, 150, 42, 6);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#38bdf8";
+                    ctx.fillRect(-55, -10, 72, 14);
+
+                    ctx.fillStyle = "#1e293b";
+                    ctx.beginPath();
+                    ctx.moveTo(62, -12);
+                    ctx.lineTo(185, 22);
+                    ctx.lineTo(175, 68);
+                    ctx.lineTo(55, 24);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#0f172a";
+                    ctx.beginPath();
+                    ctx.roundRect(-245, -12, 162, 22, 5);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    if (state.muzzleFlash > 0.1) {
+                        ctx.save();
+                        ctx.translate(-254, -1);
+                        ctx.fillStyle = `rgba(125, 211, 252, ${state.muzzleFlash})`;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, 18 * state.muzzleFlash, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                } else {
+                    ctx.fillStyle = "#b45309";
+                    ctx.strokeStyle = "#111827";
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(40, 20);
+                    ctx.lineTo(190, 65);
+                    ctx.lineTo(175, 115);
+                    ctx.lineTo(35, 55);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#1f2937";
+                    ctx.beginPath();
+                    ctx.roundRect(-85, -18, 145, 44, 6);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = "#ea580c";
+                    ctx.fillRect(-65, -10, 75, 16);
+                    ctx.fillStyle = "#f8fafc";
+                    ctx.fillRect(-35, -10, 25, 16);
+
+                    ctx.fillStyle = "#111827";
+                    ctx.fillRect(-210, -8, 128, 14);
+
+                    if (state.muzzleFlash > 0.1) {
+                        ctx.save();
+                        ctx.translate(-225, -2);
+                        ctx.fillStyle = `rgba(253, 224, 71, ${state.muzzleFlash})`;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, 38 * state.muzzleFlash, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+            } else if (wId === 2) {
+                ctx.fillStyle = "#15803d";
+                ctx.strokeStyle = "#052e16";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(30, 18);
+                ctx.lineTo(205, 68);
+                ctx.lineTo(190, 116);
+                ctx.lineTo(20, 52);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = "#1e293b";
+                ctx.fillRect(-110, -16, 175, 34);
+                ctx.strokeRect(-110, -16, 175, 34);
+
+                ctx.fillStyle = "#dc2626";
+                ctx.fillRect(-75, -10, 85, 14);
+
+                ctx.fillStyle = "#0f172a";
+                ctx.fillRect(-255, -8, 150, 12);
+
+                ctx.fillStyle = "#020617";
+                ctx.beginPath();
+                ctx.roundRect(-95, -42, 130, 22, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                if (state.muzzleFlash > 0.1) {
+                    ctx.save();
+                    ctx.translate(-268, -2);
+                    ctx.fillStyle = `rgba(251, 146, 60, ${state.muzzleFlash})`;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 48 * state.muzzleFlash, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            } else if (wId === 4) {
+                ctx.fillStyle = "#1e293b";
+                ctx.strokeStyle = "#090d16";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(-55, -14, 105, 26, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = "#38bdf8";
+                ctx.fillRect(-35, -8, 52, 10);
+
+                ctx.fillStyle = "#0f172a";
+                ctx.beginPath();
+                ctx.moveTo(-18, 12);
+                ctx.lineTo(-32, 66);
+                ctx.lineTo(-4, 70);
+                ctx.lineTo(8, 12);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            } else if (wId === 5) {
+                ctx.fillStyle = "#1e293b";
+                ctx.strokeStyle = "#ef4444";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(-65, -24, 120, 68, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = "#ef4444";
+                ctx.font = "900 18px JetBrains Mono, monospace";
+                ctx.textAlign = "center";
+                ctx.fillText("C4", -5, 16);
+            } else {
+                const swingAngle = state.knifeSwing * -1.15;
+                ctx.rotate(swingAngle);
+
+                ctx.fillStyle = "#111827";
+                ctx.strokeStyle = "#f472b6";
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(10, 20, 24, 0, Math.PI * 1.4);
+                ctx.lineTo(2, 28);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                const bladeGrad = ctx.createLinearGradient(-90, -50, 10, 10);
+                bladeGrad.addColorStop(0, "#38bdf8");
+                bladeGrad.addColorStop(0.5, "#e879f9");
+                bladeGrad.addColorStop(1, "#facc15");
+                ctx.fillStyle = bladeGrad;
+                ctx.strokeStyle = "#ffffff";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(6, 4);
+                ctx.quadraticCurveTo(-45, -65, -95, -42);
+                ctx.quadraticCurveTo(-48, -12, -8, 14);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            ctx.restore();
+        }
+
+        function drawAWPScopeOverlay() {
+            if (!state.running || state.gameOver || !state.scoped || state.weaponId !== 2 || state.buyMenuOpen) return;
+
+            const cx = state.mouseX;
+            const cy = state.mouseY;
+            const radius = Math.min(width, height) * 0.34;
+
+            ctx.save();
+            ctx.fillStyle = "rgba(2, 6, 23, 0.94)";
+            ctx.beginPath();
+            ctx.rect(0, 0, width, height);
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2, true);
+            ctx.fill();
+
+            ctx.strokeStyle = "#0f172a";
+            ctx.lineWidth = 8;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = "rgba(239, 68, 68, 0.85)";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(cx - radius, cy);
+            ctx.lineTo(cx + radius, cy);
+            ctx.moveTo(cx, cy - radius);
+            ctx.lineTo(cx, cy + radius);
+            ctx.stroke();
+
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath();
+            ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawCrosshair() {
+            if (!state.running || state.gameOver || state.scoped || state.buyMenuOpen) return;
+            const x = state.mouseX;
+            const y = state.mouseY;
+            const spreadGap = state.weaponId === 1 ? 7 + state.recoilOffsetY * 0.35 : (state.weaponId === 4 ? 6 : 5);
+            const len = 8;
+
+            ctx.save();
+            ctx.strokeStyle = "#22c55e";
+            ctx.lineWidth = 2;
+
+            ctx.beginPath();
+            ctx.moveTo(x - spreadGap - len, y);
+            ctx.lineTo(x - spreadGap, y);
+            ctx.moveTo(x + spreadGap, y);
+            ctx.lineTo(x + spreadGap + len, y);
+            ctx.moveTo(x, y - spreadGap - len);
+            ctx.lineTo(x, y - spreadGap);
+            ctx.moveTo(x, y + spreadGap);
+            ctx.lineTo(x, y + spreadGap + len);
+            ctx.stroke();
+
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath();
+            ctx.arc(x, y, 2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function render(now) {
+            ctx.save();
+            if (state.screenShake > 0.2) {
+                const sx = (Math.random() - 0.5) * state.screenShake;
+                const sy = (Math.random() - 0.5) * state.screenShake;
+                ctx.translate(sx, sy);
+            }
+
+            drawDust2Background();
+
+            const sortedEnemies = [...state.enemies].sort((a, b) => a.y - b.y);
+            for (const e of sortedEnemies) {
+                drawEnemyModel(e, now);
+            }
+
+            for (const f of state.friends) {
+                drawFriendModel(f);
+            }
+
+            for (const tr of state.tracers) {
+                ctx.save();
+                ctx.globalAlpha = tr.alpha;
+                ctx.strokeStyle = tr.color;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(tr.x1, tr.y1);
+                ctx.lineTo(tr.x2, tr.y2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            for (const c of state.casings) {
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.rotate(c.rot);
+                ctx.fillStyle = "#facc15";
+                ctx.fillRect(-5, -2, 10, 4);
+                ctx.restore();
+            }
+
+            drawViewModel(now);
+            drawAWPScopeOverlay();
+
+            for (const ft of state.floatingTexts) {
+                ctx.save();
+                ctx.globalAlpha = ft.alpha;
+                ctx.font = `900 ${Math.round(16 * ft.scale)}px Inter, sans-serif`;
+                ctx.textAlign = "center";
+                ctx.strokeStyle = "rgba(0,0,0,0.85)";
+                ctx.lineWidth = 4;
+                ctx.strokeText(ft.text, ft.x, ft.y);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+            }
+
+            drawCrosshair();
+            ctx.restore();
+        }
+
+        function gameLoop(now) {
+            if (!state.lastFrameTime) state.lastFrameTime = now;
+            const dt = Math.min(0.05, Math.max(0.001, (now - state.lastFrameTime) / 1000));
+            state.lastFrameTime = now;
+
+            update(dt, now);
+            render(now);
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        function selectSide(side) {
+            state.playerSide = side;
+            syncSideUI();
+            if (side === "CT") {
+                el.chooseCTBtn.className = 'bg-sky-500/25 border-2 border-sky-400 rounded-2xl p-3 text-left transition cursor-pointer';
+                el.chooseCTBtn.querySelector('span:last-child').classList.remove('hidden');
+                el.chooseTBtn.className = 'bg-black/50 border-2 border-white/15 hover:border-amber-400/60 rounded-2xl p-3 text-left transition cursor-pointer';
+                el.chooseTBtn.querySelector('span:last-child').classList.add('hidden');
+            } else {
+                el.chooseTBtn.className = 'bg-amber-500/25 border-2 border-amber-400 rounded-2xl p-3 text-left transition cursor-pointer';
+                el.chooseTBtn.querySelector('span:last-child').classList.remove('hidden');
+                el.chooseCTBtn.className = 'bg-black/50 border-2 border-white/15 hover:border-sky-400/60 rounded-2xl p-3 text-left transition cursor-pointer';
+                el.chooseCTBtn.querySelector('span:last-child').classList.add('hidden');
+            }
+        }
+
+        function exitToMenu() {
+            state.running = false;
+            state.gameOver = false;
+            state.buyMenuOpen = false;
+            state.mouseDown = false;
+            state.scoped = false;
+            state.inspecting = false;
+            state.bombPlanted = false;
+            el.buyMenuModal.classList.add('hidden');
+            el.roundBanner.classList.add('hidden');
+            el.inspectBanner.classList.add('hidden');
+            el.pingWarningOverlay.classList.add('hidden');
+            el.flashOverlay.style.opacity = '0';
+            el.hud.classList.add('hidden');
+            el.gameOverScreen.classList.add('hidden');
+            el.startScreen.classList.remove('hidden');
+            document.body.classList.add('menu-active');
+        }
+
+        function startGame() {
+            sfx.playAcceptBeep();
+            document.body.classList.remove('menu-active');
+            syncSideUI();
+
+            state.running = true;
+            state.gameOver = false;
+            state.buyMenuOpen = false;
+            state.scoreCT = 0;
+            state.scoreT = 0;
+            if (!state.selectedAccount) {
+                state.money = 2800;
+            } else if (state.money < 1200) {
+                state.money = 2800;
+            }
+            state.ownedWeapons = { 1: false, 2: false, 3: true, 4: true, 5: true };
+            state.weaponId = 4;
+            state.hp = 100;
+            state.armor = 50;
+            state.kills = 0;
+            state.headshots = 0;
+            state.score = 0;
+            state.streak = 0;
+            state.ping = 24;
+            state.highPingActive = false;
+            state.highPingTimer = 0;
+            state.nextHighPingAt = 9.5;
+            state.flashAlpha = 0;
+            state.nextSelfFlashAt = 13.5;
+            state.floatingTexts = [];
+            state.killfeed = [];
+            state.chatMessages = [];
+            state.lastFrameTime = performance.now();
+
+            el.pingWarningOverlay.classList.add('hidden');
+            el.flashOverlay.style.opacity = '0';
+            el.buyMenuModal.classList.add('hidden');
+            el.startScreen.classList.add('hidden');
+            el.gameOverScreen.classList.add('hidden');
+            el.hud.classList.remove('hidden');
+
+            renderKillfeed();
+            pushChat(
+                "СИСТЕМА",
+                state.playerSide === "CT"
+                    ? "Матч за CT начался! В слоте 1 доступен M4A1-S с глушителем."
+                    : "Матч за T начался! В слоте 1 доступен AK-47 | Азимов.",
+                "text-amber-300"
+            );
+            startRound(1);
+        }
+
+        el.chooseCTBtn.addEventListener('click', () => selectSide("CT"));
+        el.chooseTBtn.addEventListener('click', () => selectSide("T"));
+        const createAccBtn = document.getElementById('createAccountBtn');
+        const loginAccBtn = document.getElementById('loginAccountBtn');
+        const logoutAccBtn = document.getElementById('logoutAccountBtn');
+        if (createAccBtn) createAccBtn.addEventListener('click', handleCreateAccount);
+        if (loginAccBtn) loginAccBtn.addEventListener('click', handleLoginAccount);
+        if (logoutAccBtn) logoutAccBtn.addEventListener('click', handleLogoutAccount);
+        if (el.exitToMenuBtn) el.exitToMenuBtn.addEventListener('click', exitToMenu);
+        el.acceptMatchBtn.addEventListener('click', startGame);
+        el.playAgainBtn.addEventListener('click', startGame);
+
+        if (el.openShopHudBtn) el.openShopHudBtn.addEventListener('click', () => toggleBuyMenu(true));
+        if (el.closeShopBtn) el.closeShopBtn.addEventListener('click', () => toggleBuyMenu(false));
+        if (el.buyAKBtn) el.buyAKBtn.addEventListener('click', () => buyItem('ak'));
+        if (el.buyAWPBtn) el.buyAWPBtn.addEventListener('click', () => buyItem('awp'));
+        if (el.buyArmorBtn) el.buyArmorBtn.addEventListener('click', () => buyItem('armor'));
+        if (el.buySupplyBtn) el.buySupplyBtn.addEventListener('click', () => buyItem('supply'));
+
+        window.addEventListener('mousemove', (e) => {
+            state.mouseX = e.clientX;
+            state.mouseY = e.clientY;
+        });
+
+        window.addEventListener('mousedown', (e) => {
+            if (!state.running || state.gameOver || state.buyMenuOpen) return;
+            state.mouseX = e.clientX;
+            state.mouseY = e.clientY;
+            if (e.button === 0) {
+                state.mouseDown = true;
+                fireWeapon();
+            } else if (e.button === 2) {
+                toggleScope();
+            }
+        });
+
+        window.addEventListener('mouseup', (e) => {
+            if (e.button === 0) {
+                state.mouseDown = false;
+            }
+        });
+
+        window.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+        });
+
+        canvas.addEventListener('touchstart', (e) => {
+            if (!state.running || state.gameOver || state.buyMenuOpen) return;
+            if (e.touches.length > 0) {
+                state.mouseX = e.touches[0].clientX;
+                state.mouseY = e.touches[0].clientY;
+                state.mouseDown = true;
+                fireWeapon();
+            }
+        }, { passive: true });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (!state.running || state.gameOver || state.buyMenuOpen) return;
+            if (e.touches.length > 0) {
+                state.mouseX = e.touches[0].clientX;
+                state.mouseY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        canvas.addEventListener('touchend', () => {
+            state.mouseDown = false;
+        });
+
+        window.addEventListener('keydown', (e) => {
+            const code = e.code;
+            const key = e.key ? e.key.toLowerCase() : '';
+
+            if (code === 'KeyB' || key === 'b' || key === 'и') {
+                e.preventDefault();
+                toggleBuyMenu();
+                return;
+            }
+
+            if (code === 'Escape' && state.buyMenuOpen) {
+                e.preventDefault();
+                toggleBuyMenu(false);
+                return;
+            }
+
+            if (!state.running || state.gameOver || state.buyMenuOpen) return;
+
+            if (code === 'Digit1' || key === '1') switchWeapon(1);
+            else if (code === 'Digit2' || key === '2') switchWeapon(2);
+            else if (code === 'Digit3' || key === '3') switchWeapon(3);
+            else if (code === 'Digit4' || key === '4') switchWeapon(4);
+            else if (code === 'Digit5' || key === '5') switchWeapon(5);
+            else if (code === 'KeyR' || key === 'r' || key === 'к') startReload();
+            else if (code === 'KeyF' || key === 'f' || key === 'а') inspectWeapon();
+            else if (code === 'ShiftLeft' || code === 'ShiftRight') toggleScope();
+        });
+
+        window.onload = function () {
+            syncSideUI();
+            restoreLastAccountOnLoad();
+            state.lastFrameTime = performance.now();
+            requestAnimationFrame(gameLoop);
+        };
+    </script>
+</body>
+</html>
